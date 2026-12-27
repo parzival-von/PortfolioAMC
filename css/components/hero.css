@@ -23,6 +23,17 @@
     padding: 0;
 }
 
+/* Rol profesional bajo el nombre */
+.hero .hero-role {
+    margin: 1.25rem 0 0;
+    font-family: 'Lato', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
 .hero.scrolled {
     background-color: rgba(255, 255, 255, 0.7); /* Fondo blanco perlado semi-transparente */
     transition: background-color 0.5s ease; /* Transición suave */
@@ -90,5 +101,9 @@
   }
   .hero .underline-rect {
     height: 2px; /* Ajusta el tamaño del rectángulo */
+  }
+  .hero .hero-role {
+    font-size: 1.05rem;
+    margin-top: 0.75rem;
   }
 }

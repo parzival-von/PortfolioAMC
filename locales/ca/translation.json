@@ -11,7 +11,8 @@
     "greeting": "Hola",
     "maker": "maker !",
     "portal": "portal !",
-    "world": "world !"
+    "world": "world !",
+    "role": "XR Designer &amp; Unity Developer"
   },
   "hotspot": {
     "photography": "Fotografia",
@@ -23,6 +24,16 @@
     "title": "Experiència Professional",
     "more": "Veure més",
     "jobs": [
+      {
+        "title": "Dissenyador XR / Desenvolupador XR",
+        "company": "Immersium Studio · Des. 2025 – Actualitat",
+        "desc": "Desenvolupament d'experiències XR amb Unity.<br>Creació d'un producte de formació en realitat virtual per treballar les habilitats transversals i l'ocupabilitat.<br>Desenvolupament web, vídeo 360º i àudio espacial."
+      },
+      {
+        "title": "Professor associat",
+        "company": "Universitat Autònoma de Barcelona · Des. 2025 – Actualitat",
+        "desc": "Pràctiques de programació i introducció al desenvolupament d'experiències XR amb Unity.<br>Acompanyament de l'alumnat en projectes interactius."
+      },
       {
         "title": "Ajudant de creació de contingut",
         "company": "Croqueta de Xocolata · set. 2022 – març 2025",
@@ -47,9 +58,9 @@
   },
   "about": {
     "title": "Sobre mi",
-    "desc1": "Dissenyador web i especialista en modelatge 3D amb experiència en fabricació digital i tecnologies interactives. El meu treball se centra en la creació d'interfícies intuïtives, experiències digitals innovadores i solucions visuals impactants.",
-    "desc2": "Tinc experiència en disseny UX/UI, prototipat digital i desenvolupament frontend, combinant eines com <strong>Figma</strong>, <strong>Vite</strong>, <strong>Vue.js</strong> i <strong>Bootstrap</strong> per a la creació d'interfícies web modernes i funcionals.",
-    "desc3": "A més, el meu perfil es complementa amb modelatge 3D i fabricació digital, utilitzant programari com <strong>Blender</strong>, <strong>Rhinoceros</strong>, <strong>Onshape</strong> i <strong>ZBrush</strong> per desenvolupar productes interactius, prototips físics i experiències immersives.",
+    "desc1": "Soc dissenyador XR i desenvolupador en Unity i frontend. Creo experiències immersives i interactives pensades per a qui les fa servir, amb <strong>C#</strong>, <strong>TypeScript</strong>, <strong>Three.js</strong> i <strong>Vue.js</strong>.",
+    "desc2": "Treballo a la indústria i faig classes a la universitat. Em moc bé entre la programació, el disseny UX/UI i el 3D.",
+    "desc3": "M'interessa la recerca aplicada: realitat virtual i mixta per a l'educació, la cultura i l'accessibilitat.",
     "contact": "Contacta'm"
   },
   "education": {

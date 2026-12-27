@@ -11,7 +11,8 @@
     "greeting": "Hello",
     "maker": "maker !",
     "portal": "portal !",
-    "world": "world !"
+    "world": "world !",
+    "role": "XR Designer &amp; Unity Developer"
   },
   "hotspot": {
     "photography": "Photography",
@@ -23,6 +24,16 @@
     "title": "Professional Experience",
     "more": "See more",
     "jobs": [
+      {
+        "title": "XR Designer / XR Developer",
+        "company": "Immersium Studio · Dec. 2025 – Present",
+        "desc": "Building XR experiences in Unity.<br>Creating a virtual reality training product focused on soft skills and employability.<br>Web development, 360° video and spatial audio."
+      },
+      {
+        "title": "Associate Lecturer",
+        "company": "Universitat Autònoma de Barcelona · Dec. 2025 – Present",
+        "desc": "Teaching programming labs and an introduction to building XR experiences with Unity.<br>Guiding students through their interactive projects."
+      },
       {
         "title": "Content Creation Assistant",
         "company": "Croqueta de Xocolata · Sept. 2022 – Mar. 2025",
@@ -47,9 +58,9 @@
   },
   "about": {
     "title": "About me",
-    "desc1": "Web designer and 3D modeling specialist with experience in digital fabrication and interactive technologies. My work focuses on creating intuitive interfaces, innovative digital experiences, and impactful visual solutions.",
-    "desc2": "I have experience in UX/UI design, digital prototyping, and frontend development, combining tools such as <strong>Figma</strong>, <strong>Vite</strong>, <strong>Vue.js</strong>, and <strong>Bootstrap</strong> to create modern and functional web interfaces.",
-    "desc3": "In addition, my profile is complemented by 3D modeling and digital fabrication, using software such as <strong>Blender</strong>, <strong>Rhinoceros</strong>, <strong>Onshape</strong>, and <strong>ZBrush</strong> to develop interactive products, physical prototypes, and immersive experiences.",
+    "desc1": "I'm an XR designer and a Unity and frontend developer. I build immersive, interactive experiences designed around the people who use them, working with <strong>C#</strong>, <strong>TypeScript</strong>, <strong>Three.js</strong> and <strong>Vue.js</strong>.",
+    "desc2": "I work in industry and teach at university, and I'm comfortable moving between programming, UX/UI design and 3D.",
+    "desc3": "I'm drawn to applied research: virtual and mixed reality for education, culture and accessibility.",
     "contact": "Contact me"
   },
   "education": {

@@ -11,7 +11,8 @@
     "greeting": "Hola",
     "maker": "maker !",
     "portal": "portal !",
-    "world": "world !"
+    "world": "world !",
+    "role": "XR Designer &amp; Unity Developer"
   },
   "hotspot": {
     "photography": "Fotografía",
@@ -23,6 +24,16 @@
     "title": "Experiencia Profesional",
     "more": "Ver más",
     "jobs": [
+      {
+        "title": "XR Designer / XR Developer",
+        "company": "Immersium Studio · Dic. 2025 – Actualidad",
+        "desc": "Desarrollo de experiencias XR en Unity.<br>Creación de un producto de formación en realidad virtual para trabajar soft skills y empleabilidad.<br>Desarrollo web, vídeo 360º y audio espacial."
+      },
+      {
+        "title": "Profesor asociado",
+        "company": "Universitat Autònoma de Barcelona · Dic. 2025 – Actualidad",
+        "desc": "Prácticas de programación e introducción al desarrollo de experiencias XR con Unity.<br>Acompañamiento al alumnado en proyectos interactivos."
+      },
       {
         "title": "Ayudante de creación de contenido",
         "company": "Croqueta de Xocolata · sept. 2022 – mar. 2025",
@@ -68,13 +79,12 @@
     "visual": "Jerarquía visual",
     "accessibility": "Accesibilidad",
     "skills.print": "Impresión 3D"
-
   },
   "about": {
     "title": "Sobre mí",
-    "desc1": "Diseñador web y especialista en modelado 3D con experiencia en fabricación digital y tecnologías interactivas. Mi trabajo se centra en la creación de interfaces intuitivas, experiencias digitales innovadoras y soluciones visuales impactantes.",
-    "desc2": "Cuento con experiencia en diseño UX/UI, prototipado digital y desarrollo frontend, combinando herramientas como <strong>Figma</strong>, <strong>Vite</strong>, <strong>Vue.js</strong> y <strong>Bootstrap</strong> para la creación de interfaces web modernas y funcionales.",
-    "desc3": "Además, mi perfil se complementa con modelado 3D y fabricación digital, utilizando softwares como <strong>Blender</strong>, <strong>Rhinoceros</strong>, <strong>Onshape</strong> y <strong>ZBrush</strong> para desarrollar productos interactivos, prototipos físicos y experiencias inmersivas.",
+    "desc1": "Soy diseñador XR y desarrollador en Unity y frontend. Creo experiencias inmersivas e interactivas pensadas para quien las usa, con <strong>C#</strong>, <strong>TypeScript</strong>, <strong>Three.js</strong> y <strong>Vue.js</strong>.",
+    "desc2": "Trabajo en la industria y doy clase en la universidad. Me muevo bien entre programación, diseño UX/UI y 3D.",
+    "desc3": "Me interesa la investigación aplicada: realidad virtual y mixta para la educación, la cultura y la accesibilidad.",
     "contact": "Contáctame"
   },
   "ar": {
