@@ -268,6 +268,15 @@ if (window.i18next) {
   .model-padding-mobile {
     padding-top: 100px; /* Ajusta el valor según la altura de tu header */
   }
+  /* AOS desplaza los items de la línea de tiempo (fade-left) antes de animarlos */
+  #education {
+    overflow-x: clip;
+  }
+  /* .central-item mide 600px fijos (projects.css) y ensanchaba la página en móvil */
+  #about-me .central-item {
+    width: 100%;
+    max-width: 100%;
+  }
   .padingmov {
     padding-top: 200px; /* Ajusta el valor según tus necesidades */
   }

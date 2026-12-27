@@ -23,6 +23,19 @@
     padding: 0;
 }
 
+/* Portada: la sección mide 1000px fijos y empieza a 150px (110px en móvil) del
+   inicio de la página. Con bottom: 15% el bloque nombre + rol + animación quedaba
+   bajo el primer pantallazo en ventanas de menos de ~1000px de alto. Se sube lo
+   necesario para que termine 24px por encima del borde inferior de la ventana. */
+.projects .hero {
+    bottom: max(15%, calc(1174px - 100svh));
+}
+@media (max-width: 768px) {
+  .projects .hero {
+    bottom: max(15%, calc(1134px - 100svh));
+  }
+}
+
 /* Rol profesional bajo el nombre */
 .hero .hero-role {
     margin: 1.25rem 0 0;
