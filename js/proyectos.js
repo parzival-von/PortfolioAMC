@@ -48,7 +48,7 @@ function getProyectosPorTema() {
           "C#",
           "Maya"
         ],
-        "enlace": "https://github.com/Videogamo/IOD_OrbiTails",
+        "enlace": "https://github.com/parzival-von/ProyectoAjedrez",
         "media": {
           "imagenes": [
             "img/ajedrezDune/Escenario.webp",
