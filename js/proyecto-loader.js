@@ -218,7 +218,7 @@ function mostrarInfo(proy) {
     <div class="media-content">
       ${proy.media.vimeo ? `<div class="video-embed mb-3">
         <iframe src="https://player.vimeo.com/video/${proy.media.vimeo}?dnt=1&title=0&byline=0&portrait=0"
-          title="${proy.titulo} · Vimeo" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen
+          title="${proy.titulo} · Vimeo" loading="lazy" allow="fullscreen; picture-in-picture"
           referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>` : ''}
       <div class="mb-2">
