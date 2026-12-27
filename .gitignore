@@ -1,0 +1,4 @@
+# Vídeos que solo están en el servidor (IONOS): no van a git.
+# El de CastellEmotion pesa 138 MB y GitHub no acepta archivos de más de 100 MB.
+video/
+img/mitoIA/mitoIA.mp4
