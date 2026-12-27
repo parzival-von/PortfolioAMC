@@ -18,9 +18,22 @@
     return normalize(localStorage.getItem(STORAGE_KEY));
   }
 
+  // Título y meta description en el idioma activo (<body data-seo-page="index|about|projects">).
+  // El HTML ya trae la versión en español para buscadores y redes sociales.
+  function syncSeo() {
+    var key = document.body && document.body.getAttribute('data-seo-page');
+    if (!key || !window.i18next || !i18next.isInitialized) return;
+    var title = i18next.t('seo.' + key + '.title');
+    var desc = i18next.t('seo.' + key + '.desc');
+    if (title && title !== 'seo.' + key + '.title') document.title = title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta && desc && desc !== 'seo.' + key + '.desc') meta.setAttribute('content', desc);
+  }
+
   function syncLangSwitcher() {
     var lang = currentLang();
     document.documentElement.lang = lang;
+    syncSeo();
     document.querySelectorAll('.lang-option').forEach(function (btn) {
       var active = btn.getAttribute('data-lang') === lang;
       btn.classList.toggle('active', active);

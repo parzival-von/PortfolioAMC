@@ -143,5 +143,19 @@
     "lang_es": "Spanish",
     "lang_en": "English",
     "lang_ca": "Catalan"
+  },
+  "seo": {
+    "index": {
+      "title": "Asier Martínez Corona · XR Designer & Unity Developer",
+      "desc": "Portfolio of Asier Martínez Corona, XR designer and Unity and frontend developer. Immersive, interactive experiences built with Unity, C#, Three.js and Vue.js."
+    },
+    "about": {
+      "title": "About me · Asier Martínez Corona",
+      "desc": "Experience, education and skills of Asier Martínez Corona: XR design, Unity and 3D frontend development, and teaching at the Universitat Autònoma de Barcelona."
+    },
+    "projects": {
+      "title": "Projects · Asier Martínez Corona",
+      "desc": "Projects by Asier Martínez Corona: virtual reality, video games, web design, digital fabrication and photography."
+    }
   }
 }
