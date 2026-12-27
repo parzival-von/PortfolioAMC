@@ -2,3 +2,6 @@
 # El de CastellEmotion pesa 138 MB y GitHub no acepta archivos de más de 100 MB.
 video/
 img/mitoIA/mitoIA.mp4
+
+# Dependencias de npm (se instalan con "npm install"): no van a git.
+node_modules/
