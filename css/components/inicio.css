@@ -123,7 +123,7 @@ model-viewer {
 }
 
 
-/* Efecto cursor Hello */
+/* «Hola maker !»: las palabras se escriben y se borran letra a letra (js/typewriter.js) */
 
 .content {
   font-family: 'Lato', sans-serif;
@@ -149,62 +149,57 @@ model-viewer {
   list-style: none;
   padding: 0;
   margin: 0;
-  height: 40px;
   vertical-align: top;
 }
 
-.visible ul li {
+/* Sin JavaScript: solo la primera palabra, quieta */
+.visible:not(.typewriter-activo) ul li:not(:first-child) {
+  display: none;
+}
+
+/* Con la animación, la lista no se ve pero sigue ahí para los lectores de pantalla
+   (lo que se teclea es aria-hidden) */
+.visible.typewriter-activo ul {
   position: absolute;
-  text-color: var(--color-primary);
-  opacity: 0;
-  border-right: 2px solid var(--color-primary);
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  animation: typing 9s steps(10) infinite;
 }
 
-/* Mostrar uno a uno */
-.visible ul li:nth-child(1) {
-  animation-delay: 0s;
-}
-.visible ul li:nth-child(2) {
-  animation-delay: 3s;
-}
-.visible ul li:nth-child(3) {
-  animation-delay: 6s;
+.typewriter {
+  display: inline-block;
+  white-space: pre; /* conserva el espacio de «maker !» mientras se escribe */
 }
 
-/* Efecto escribir y borrar */
-@keyframes typing {
+/* Cursor de texto: fijo mientras se teclea; parpadea (encendido/apagado) mientras espera */
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.17em;
+  background: var(--color-primary);
+  animation: cursor-parpadeo 1.06s steps(1, end) infinite;
+}
+
+.typewriter.escribiendo .typewriter-cursor {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+  }
+}
+
+@keyframes cursor-parpadeo {
   0% {
     opacity: 1;
-    width: 0ch;
-  }
-  10% {
-    width: 10ch;
-  }
-  30% {
-    width: 10ch;
-  }
-  40% {
-    width: 0ch;
-  }
-  41% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-
-/* Cursor parpadeante */
-@keyframes blink {
-  0%, 100% {
-    border-color: transparent;
   }
   50% {
-    border-color: var(--color-primary);
+    opacity: 0;
   }
 }
 

@@ -39,7 +39,7 @@
   var distanciaArriba = null; // distancia del botón más cercano arriba del todo, en reposo
   var anchoCh = {};
 
-  // Ancho de 1ch con la fuente de las palabras de "Hola maker", que se escriben hasta 10ch
+  // Ancho de 1ch con la fuente de las palabras de "Hola maker"
   function ch(el) {
     var fuente = getComputedStyle(el).font;
     if (!(fuente in anchoCh)) {
@@ -58,11 +58,18 @@
       rango.selectNodeContents(el);
       Array.prototype.push.apply(cajas, rango.getClientRects());
     });
-    // Las palabras se escriben y se borran: se reserva su ancho máximo (10ch y el cursor)
-    hero.querySelectorAll('.visible li').forEach(function (li) {
-      var r = li.getBoundingClientRect();
-      cajas.push({ left: r.left, top: r.top, right: r.left + ch(li) * 10 + 2, bottom: r.bottom });
-    });
+    // Las palabras se escriben y se borran: js/typewriter.js reserva el ancho de la más
+    // larga, así que su caja cubre todo lo que llegará a escribirse
+    var maquina = hero.querySelector('.visible .typewriter');
+    if (maquina) {
+      cajas.push(maquina.getBoundingClientRect());
+    } else {
+      // Sin ese script: la primera palabra, quieta (se reservan 10ch y el cursor)
+      hero.querySelectorAll('.visible li').forEach(function (li) {
+        var r = li.getBoundingClientRect();
+        cajas.push({ left: r.left, top: r.top, right: r.left + ch(li) * 10 + 2, bottom: r.bottom });
+      });
+    }
     return cajas.filter(function (c) { return c.right > c.left && c.bottom > c.top; });
   }
 
