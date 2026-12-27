@@ -36,6 +36,40 @@
   }
 }
 
+/* Degradado oscuro entre el busto y el texto de la portada, para que el cargo y la
+   animación "Hola maker" se lean sobre el busto blanco.
+   - Va en ::before con z-index -1: dentro del contexto de .hero (z-index 3) queda por
+     encima del busto (z-index 2) y por debajo del texto, y se mueve con el texto.
+   - Ocupa todo el ancho de la sección (overflow: hidden recorta lo que sobra) y baja
+     hasta el final de la sección.
+   - pointer-events: none para no tapar los hotspots. */
+.projects .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -6rem;
+    bottom: -100vh;
+    left: -5vw;
+    width: 100vw;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(29, 29, 29, 0) 0,
+        rgba(29, 29, 29, 0.45) 8rem,
+        rgba(29, 29, 29, 0.78) 13rem,
+        rgba(29, 29, 29, 0.92) 18rem,
+        rgba(29, 29, 29, 0.95) 100%
+    );
+}
+/* En escritorio el texto ocupa la mitad izquierda: el degradado se desvanece hacia la
+   derecha para no apagar el busto ni el hotspot "Fotografía" (abajo a la derecha). */
+@media (min-width: 769px) {
+  .projects .hero::before {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 75%);
+            mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 75%);
+  }
+}
+
 /* Rol profesional bajo el nombre */
 .hero .hero-role {
     margin: 1.25rem 0 0;
