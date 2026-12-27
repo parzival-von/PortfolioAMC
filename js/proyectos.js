@@ -8,16 +8,17 @@ function getProyectosPorTema() {
         "descripcion": i18next.t('projects.castellEmotion.desc'),
         "programas": ["Unity", "C#", "Blender", "Maya"],
         "enlace": "https://github.com/parzival-von/CastellEmotionBuild",
-        "enlaceSecundario": {
-          "url": "https://ddd.uab.cat/pub/tfg/2024/303715/TFG_MartinezCorona_Asier.pdf",
-          "texto": i18next.t('projects.castellEmotion.secondaryLink')
-        },
+        "enlacesSecundarios": [
+          { "url": "https://vimeo.com/1102987972", "texto": i18next.t('projects.castellEmotion.gameplayLink') },
+          { "url": "https://ddd.uab.cat/pub/tfg/2024/303715/TFG_MartinezCorona_Asier.pdf", "texto": i18next.t('projects.castellEmotion.secondaryLink') }
+        ],
         "media": {
           "imagenes": [
             "img/castellEmotion/castellEmotion1.webp",
             "img/castellEmotion/castellEmotion2.webp",
             "img/castellEmotion/castellEmotion3.webp"
           ],
+          "vimeo": "1102987995", // Vídeo promocional en Vimeo (reproductor incrustado)
           "video": "" // Vídeo retirado: el archivo no está en el repo. Para recuperarlo: "video/castellEmotionVideo.mp4"
         }
       },

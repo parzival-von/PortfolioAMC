@@ -104,7 +104,8 @@
     "castellEmotion": {
       "title": "CastellEmotion",
       "desc": "A virtual reality system built in Unity for Meta Quest that trains castellers' emotional self-regulation, with 3D spatial audio and a real-time balance sensor. Master's thesis at the UPV (2025).",
-      "secondaryLink": "Bachelor's thesis (2024)"
+      "secondaryLink": "Bachelor's thesis (2024)",
+      "gameplayLink": "Watch gameplay"
     },
     "orbitails": {
       "title": "OrbiTails",

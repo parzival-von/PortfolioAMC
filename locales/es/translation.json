@@ -104,7 +104,8 @@
     "castellEmotion": {
       "title": "CastellEmotion",
       "desc": "Sistema de realidad virtual en Unity para Meta Quest que entrena la autorregulación emocional de los castellers, con audio espacial 3D y un sensor de equilibrio en tiempo real. Trabajo final de máster en la UPV (2025).",
-      "secondaryLink": "Trabajo final de grado (2024)"
+      "secondaryLink": "Trabajo final de grado (2024)",
+      "gameplayLink": "Ver gameplay"
     },
     "orbitails": {
       "title": "OrbiTails",

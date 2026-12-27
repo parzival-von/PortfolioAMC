@@ -211,9 +211,16 @@ function mostrarInfo(proy) {
         ${proy.programas.map(p => `<span class="badge-tech">${iconos[p] || ''} ${p}</span>`).join(' ')}
       </div>
       ${proy.enlace ? `<a href="${proy.enlace}" target="_blank" rel="noopener" class="btn btn-primary mt-2">${i18next.t('ar.seeProject')}</a>` : ''}
-      ${proy.enlaceSecundario ? `<a href="${proy.enlaceSecundario.url}" target="_blank" rel="noopener" class="project-secondary-link d-inline-block mt-2 ms-md-3">${proy.enlaceSecundario.texto}</a>` : ''}
+      ${proy.enlacesSecundarios && proy.enlacesSecundarios.length ? `<div class="project-secondary-links">
+        ${proy.enlacesSecundarios.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="project-secondary-link">${l.texto}</a>`).join('')}
+      </div>` : ''}
     </div>
     <div class="media-content">
+      ${proy.media.vimeo ? `<div class="video-embed mb-3">
+        <iframe src="https://player.vimeo.com/video/${proy.media.vimeo}?dnt=1&title=0&byline=0&portrait=0"
+          title="${proy.titulo} · Vimeo" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>` : ''}
       <div class="mb-2">
         ${proy.media.imagenes.map(img => `<img src="${img}" class="img-fluid rounded mb-2 project-img-zoom" alt="">`).join("")}
       </div>
