@@ -18,7 +18,7 @@ function getProyectosPorTema() {
             "img/castellEmotion/castellEmotion2.webp",
             "img/castellEmotion/castellEmotion3.webp"
           ],
-          "video": "video/castellEmotionVideo.mp4"
+          "video": "" // Vídeo retirado: el archivo no está en el repo. Para recuperarlo: "video/castellEmotionVideo.mp4"
         }
       },
       {
@@ -53,7 +53,7 @@ function getProyectosPorTema() {
             "img/ajedrezDune/Escenario.webp",
             "img/ajedrezDune/Ajedrez2.webp"
           ],
-          "video": "video/AsierAjedrezRender_10001_1.mp4"
+          "video": "" // Vídeo retirado: el archivo no está en el repo. Para recuperarlo: "video/AsierAjedrezRender_10001_1.mp4"
         }
       }
     ],
@@ -134,7 +134,7 @@ function getProyectosPorTema() {
             "img/mitoIA/mitoIA2.jpeg",
             "img/mitoIA/mitoIA1.jpeg"
           ],
-          "video": "img/mitoIA/mitoIA.mp4"
+          "video": "" // Vídeo retirado: el archivo no está en el repo. Para recuperarlo: "img/mitoIA/mitoIA.mp4"
         }
       }
     ],
