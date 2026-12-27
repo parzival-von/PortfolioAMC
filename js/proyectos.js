@@ -19,7 +19,7 @@ function getProyectosPorTema() {
             "img/castellEmotion/castellEmotion3.webp"
           ],
           "vimeo": "1102987995", // Vídeo promocional en Vimeo (reproductor incrustado)
-          "video": "" // Sustituido por Vimeo. El mp4 antiguo sigue en el servidor: "video/castellEmotionVideo.mp4"
+          "video": "" // Sustituido por Vimeo. El mp4 antiguo sigue en IONOS: https://asiercorona.es/video/castellEmotionVideo.mp4
         }
       },
       {
@@ -33,10 +33,10 @@ function getProyectosPorTema() {
         "enlace": "https://github.com/Videogamo/IOD_OrbiTails",
         "media": {
           "imagenes": [
-            "img/orbitails/orbitails1.webp",
-            "img/orbitails/orbitails2.png",
-            "img/orbitails/orbitails3.png",
-            "img/orbitails/orbitails4.png"
+            "img/orbiTails/orbitails1.webp",
+            "img/orbiTails/orbitails2.png",
+            "img/orbiTails/orbitails3.png",
+            "img/orbiTails/orbitails4.png"
           ]
         }
       },
@@ -54,7 +54,7 @@ function getProyectosPorTema() {
             "img/ajedrezDune/Escenario.webp",
             "img/ajedrezDune/Ajedrez2.webp"
           ],
-          "video": "video/AsierAjedrezRender_10001_1.mp4" // Solo en el servidor (57 MB, fuera de git): en local da 404
+          "video": "https://asiercorona.es/video/AsierAjedrezRender_10001_1.mp4" // De momento desde IONOS (57 MB, fuera de git)
         }
       }
     ],
@@ -139,7 +139,7 @@ function getProyectosPorTema() {
             "img/mitoIA/mitoIA2.jpeg",
             "img/mitoIA/mitoIA1.jpeg"
           ],
-          "video": "img/mitoIA/mitoIA.mp4" // Solo en el servidor (32 MB, fuera de git): en local da 404
+          "video": "https://asiercorona.es/img/mitoIA/mitoIA.mp4" // De momento desde IONOS (32 MB, fuera de git)
         }
       }
     ],
