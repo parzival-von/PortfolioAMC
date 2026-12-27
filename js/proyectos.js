@@ -111,9 +111,13 @@ function getProyectosPorTema() {
           "Rhinoceros",
           "Impresión 3D"
         ],
-        "enlace": "img/lamparaModular/Proyectos de impresión 3D (Presentación).pdf",
+        "enlace": "/img/lamparaModular/memoriaLamparaModular.pdf",
         "media": {
-          "imagenes": ["img/lamparaModular/Lampara_componentes.png"]
+          "imagenes": [
+            "img/lamparaModular/Lampara_componentes.png",
+            "img/lamparaModular/PlanoLampara1.jpg",
+            "img/lamparaModular/PlanoLampara2.jpg"
+          ]
         }
       },
       {
