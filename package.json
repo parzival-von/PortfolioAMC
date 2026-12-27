@@ -5,6 +5,6 @@
     "three": "^0.177.0"
   },
   "scripts": {
-    "start": "http-server -p 8081"
+    "start": "node node_modules/http-server/bin/http-server -p 8081 -c-1"
   }
 }
