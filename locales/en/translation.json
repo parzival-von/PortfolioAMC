@@ -67,6 +67,10 @@
     "title": "Education",
     "items": [
       {
+        "degree": "Master's in Computer Graphics, Virtual Reality and Simulation",
+        "school": "U-tad (expected 2027 – 2028)"
+      },
+      {
         "degree": "Master in Interactive Technologies and Digital Fabrication",
         "school": "UPV (Sep 2024 - Jun 2025)"
       },
