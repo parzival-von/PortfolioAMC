@@ -103,7 +103,7 @@
   "projects": {
     "castellEmotion": {
       "title": "CastellEmotion",
-      "desc": "Sistema de realitat virtual en Unity per a Meta Quest que entrena l'autoregulació emocional dels castellers, amb àudio espacial 3D i un sensor d'equilibri en temps real. Treball final de màster a la UPV (2025).",
+      "desc": "Sistema de realitat virtual en Unity per a Meta Quest que entrena l'autoregulació emocional dels castellers, amb un sensor d'equilibri en temps real. Treball final de màster a la UPV (2025).",
       "secondaryLink": "Treball de final de grau (2024)",
       "gameplayLink": "Veure el gameplay"
     },
