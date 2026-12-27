@@ -77,7 +77,7 @@
             <p data-i18n="about.desc1">Soy diseñador XR y desarrollador en Unity y frontend. Creo experiencias inmersivas e interactivas pensadas para quien las usa, con <strong>C#</strong>, <strong>TypeScript</strong>, <strong>Three.js</strong> y <strong>Vue.js</strong>.</p>
             <p data-i18n="about.desc2">Trabajo en la industria y doy clase en la universidad. Me muevo bien entre programación, diseño UX/UI y 3D.</p>
             <p data-i18n="about.desc3">Me interesa la investigación aplicada: realidad virtual y mixta para la educación, la cultura y la accesibilidad.</p>
-            <div class="d-flex justify-content-center align-items-center gap-3 mt-3">
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 mt-3">
               <a href="mailto:mc.asieer@gmail.com" class="badge-tech"><i class="fas fa-envelope"></i> <span data-i18n="about.contact">Contáctame</span></a>
               <a href="https://www.linkedin.com/in/asiermartinezc/" target="_blank" class="badge-tech" rel="noopener">
                 <i class="fab fa-linkedin"></i> LinkedIn
@@ -293,11 +293,14 @@ if (window.i18next) {
   height: 100%;
 }
 
+/* AOS desplaza 100px los bloques fade-left/fade-right (texto de "Sobre mí", línea de
+   tiempo) antes de animarlos: ensanchaban la página y, en móvil, Chrome no volvía a
+   estrechar el viewport. clip recorta sin crear barra de scroll ni tocar el eje vertical. */
+main {
+  overflow-x: clip;
+}
+
 @media (max-width: 767.98px) {
-  /* AOS desplaza los items de la línea de tiempo (fade-left) antes de animarlos */
-  #education {
-    overflow-x: clip;
-  }
   #header {
   
     width: 100%;

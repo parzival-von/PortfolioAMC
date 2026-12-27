@@ -419,7 +419,7 @@
   justify-content: center !important;
   color: #111 !important;
   font-size: 1rem !important;
-  z-index: 10001;
+  z-index: 2; /* por encima de las partículas y por debajo del header (1050) */
 }
 
 /* Enlaces secundarios de un proyecto (p. ej. gameplay, PDF del TFG) */

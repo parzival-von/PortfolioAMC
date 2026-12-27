@@ -46,8 +46,10 @@
   outline-offset: 2px;
 }
 
+/* Móvil estrecho: marca, selector y botón de menú en una sola línea.
+   ".navbar .navbar-brand" para ganar a Bootstrap, que en index.html se carga después. */
 @media (max-width: 420px) {
-  .navbar-brand {
+  .navbar .navbar-brand {
     font-size: 1.05rem;
     margin-right: 0.5rem;
   }
@@ -55,6 +57,26 @@
     min-width: 32px;
     height: 30px;
     font-size: 0.8rem;
+  }
+}
+@media (max-width: 340px) {
+  .navbar .container-fluid {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .navbar .navbar-brand {
+    font-size: 0.95rem;
+    margin-right: 0.25rem;
+  }
+  .lang-switcher {
+    gap: 3px;
+  }
+  .lang-switcher .lang-option {
+    min-width: 30px;
+    padding: 0 4px;
+  }
+  .navbar .navbar-toggler {
+    padding: 0.25rem 0.5rem;
   }
 }
 
