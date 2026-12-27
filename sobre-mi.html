@@ -62,15 +62,17 @@
         <div class="row align-items-center flex-column flex-md-row">
           <!-- model-viewer primero -->
           <div class="col-12 col-md-5 mb-4 mb-md-0 parent" data-aos="fade-right">
-            <div class="central-item container model-padding-mobile">
-              <!-- Objeto 3D -->
+            <!-- Busto 3D. Clase propia: .central-item (portada) lo dejaba fijo y desplazado -->
+            <div class="about-bust">
               <model-viewer src="assets/models/0131_01_tex.glb"
-                   camera-orbit="calc(-1rad - env(window-scroll-y) * 2rad) calc(100deg - env(window-scroll-y) * 90deg) calc(0m + env(window-scroll-y) * 5m)" tone-mapping="neutral"  shadow-intensity="1.09" exposure="0.55" style="width: 80%; height: 80%;">
+                   alt="Escaneo 3D del busto de Asier Martínez Corona"
+                   camera-orbit="calc(-1rad - env(window-scroll-y) * 2rad) 85deg 80%"
+                   tone-mapping="neutral" shadow-intensity="1.09" exposure="0.55">
               </model-viewer>
           </div>
           </div>
           <!-- Texto "Sobre mí" después -->
-          <div class="col-12 col-md-7 padingmov" data-aos="fade-left">
+          <div class="col-12 col-md-7" data-aos="fade-left">
             <h2 class="fw-bold mb-3" data-i18n="about.title">Sobre mí</h2>
             <p data-i18n="about.desc1">Soy diseñador XR y desarrollador en Unity y frontend. Creo experiencias inmersivas e interactivas pensadas para quien las usa, con <strong>C#</strong>, <strong>TypeScript</strong>, <strong>Three.js</strong> y <strong>Vue.js</strong>.</p>
             <p data-i18n="about.desc2">Trabajo en la industria y doy clase en la universidad. Me muevo bien entre programación, diseño UX/UI y 3D.</p>
@@ -276,22 +278,25 @@ if (window.i18next) {
       console.log("DOM completamente cargado y listo para ejecutar scripts.");
     </script>
 <style>
-/* Solo en móvil: padding-top para separar el model-viewer del header */
+/* Busto de "Sobre mí": dentro del flujo de su columna, con altura propia y encuadrado
+   entero por la cámara (radio 80 % del encuadre automático, con margen). Antes usaba .central-item, pensada para la
+   portada (position: fixed + translate(-50%, -50%)), y quedaba desplazado hacia arriba. */
+.about-bust {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: clamp(280px, 85vw, 480px);
+  margin: 0 auto;
+}
+.about-bust model-viewer {
+  width: 100%;
+  height: 100%;
+}
+
 @media (max-width: 767.98px) {
-  .model-padding-mobile {
-    padding-top: 100px; /* Ajusta el valor según la altura de tu header */
-  }
   /* AOS desplaza los items de la línea de tiempo (fade-left) antes de animarlos */
   #education {
     overflow-x: clip;
-  }
-  /* .central-item mide 600px fijos (projects.css) y ensanchaba la página en móvil */
-  #about-me .central-item {
-    width: 100%;
-    max-width: 100%;
-  }
-  .padingmov {
-    padding-top: 200px; /* Ajusta el valor según tus necesidades */
   }
   #header {
   
