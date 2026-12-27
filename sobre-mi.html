@@ -34,6 +34,7 @@
 <script src="https://unpkg.com/i18next@23.11.5/dist/umd/i18next.min.js"></script>
 <script src="https://unpkg.com/i18next-http-backend@2.2.0/i18nextHttpBackend.min.js"></script>
 <script src="https://unpkg.com/i18next-browser-languagedetector@7.1.0/i18nextBrowserLanguageDetector.min.js"></script>
+<script src="js/lang-switcher.js"></script>
 
 
 </head>
@@ -225,6 +226,9 @@ if (window.i18next) {
           const headerElement = document.getElementById("header");
           if (headerElement) {
             headerElement.innerHTML = html;
+            // Traducir el header y marcar el idioma activo si i18next ya está listo
+            if (window.i18next && i18next.isInitialized) translateAll();
+            window.syncLangSwitcher();
 
             // Ejecutar el JS del menú hamburguesa DESPUÉS de insertar el header
             const toggler = document.getElementById("toggleBtn");
@@ -288,9 +292,10 @@ window.addEventListener('DOMContentLoaded', function() {
       .use(i18nextHttpBackend)
       .use(i18nextBrowserLanguageDetector)
       .init({
-        lng: localStorage.getItem('i18nextLng') || 'es',
         fallbackLng: 'es',
+        supportedLngs: ['es', 'en', 'ca'],
         load: 'languageOnly',
+        detection: { order: ['localStorage', 'navigator'], caches: ['localStorage'] },
         backend: {
           loadPath: '/locales/{{lng}}/translation.json'
         }

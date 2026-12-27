@@ -2,12 +2,15 @@ console.log('[DEBUG] proyecto-loader.js: script ejecutándose');
 
 // Elimina el bloque DOMContentLoaded y ejecuta el código principal directamente
 let proyectoSeleccionado = 0; // Nuevo: índice del proyecto seleccionado
+let temaActual = null; // Tema mostrado, para re-renderizar al cambiar de idioma
 
 window.mostrarProyectos = mostrarProyectos;
 
 function mostrarProyectos(tema, idxSeleccionado = 0) {
   const lista = document.getElementById("lista-proyectos");
   const info = document.getElementById("project-info");
+  temaActual = tema;
+  proyectoSeleccionado = idxSeleccionado;
 
   document.querySelectorAll(".Hotspot").forEach(btn => {
     if (btn.dataset.tema === tema) {
@@ -306,5 +309,13 @@ waitForProyectosPorTema(() => {
 console.log('¿Existe window.getProyectosPorTema?', typeof window.getProyectosPorTema);
 console.log('¿Existe window.proyectosPorTema?', window.proyectosPorTema);
 console.log('¿Claves de proyectosPorTema?', window.proyectosPorTema ? Object.keys(window.proyectosPorTema) : 'No definido');
+
+// Al cambiar de idioma, proyectos.js regenera los textos; volver a pintar el mismo proyecto.
+// (El listener de proyectos.js se registra antes, así que los datos ya están actualizados.)
+if (window.i18next) {
+  i18next.on('languageChanged', () => {
+    if (temaActual) mostrarProyectos(temaActual, proyectoSeleccionado);
+  });
+}
 
 // --- CIERRE CORRECTO DEL BLOQUE PRINCIPAL ---
