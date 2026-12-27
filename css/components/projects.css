@@ -477,3 +477,16 @@
   font-size: 1rem !important;
   z-index: 10001;
 }
+
+/* Enlace secundario de un proyecto (p. ej. PDF del TFG) */
+.project-info .project-secondary-link {
+  color: var(--color-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.85;
+}
+.project-info .project-secondary-link:hover,
+.project-info .project-secondary-link:focus-visible {
+  color: var(--color-primary);
+  opacity: 1;
+}

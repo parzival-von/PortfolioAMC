@@ -207,7 +207,8 @@ function mostrarInfo(proy) {
       <div class="skill-list d-flex flex-wrap gap-2">
         ${proy.programas.map(p => `<span class="badge-tech">${iconos[p] || ''} ${p}</span>`).join(' ')}
       </div>
-      ${proy.enlace ? `<a href="${proy.enlace}" target="_blank" class="btn btn-primary mt-2">${i18next.t('ar.seeProject')}</a>` : ''}
+      ${proy.enlace ? `<a href="${proy.enlace}" target="_blank" rel="noopener" class="btn btn-primary mt-2">${i18next.t('ar.seeProject')}</a>` : ''}
+      ${proy.enlaceSecundario ? `<a href="${proy.enlaceSecundario.url}" target="_blank" rel="noopener" class="project-secondary-link d-inline-block mt-2 ms-md-3">${proy.enlaceSecundario.texto}</a>` : ''}
     </div>
     <div class="media-content">
       <div class="mb-2">

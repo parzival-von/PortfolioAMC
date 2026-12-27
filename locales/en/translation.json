@@ -103,7 +103,8 @@
   "projects": {
     "castellEmotion": {
       "title": "CastellEmotion",
-      "desc": "CastellEmotion is an immersive virtual reality experience that transforms the Catalan tradition of castells into an educational and therapeutic tool. The project combines popular culture, interactive design, and emotional well-being to offer a safe environment where users can train both physical and mental skills."
+      "desc": "A virtual reality system built in Unity for Meta Quest that trains castellers' emotional self-regulation, with 3D spatial audio and a real-time balance sensor. Master's thesis at the UPV (2025).",
+      "secondaryLink": "Bachelor's thesis (2024)"
     },
     "orbitails": {
       "title": "OrbiTails",

@@ -7,7 +7,11 @@ function getProyectosPorTema() {
         "titulo": i18next.t('projects.castellEmotion.title'),
         "descripcion": i18next.t('projects.castellEmotion.desc'),
         "programas": ["Unity", "C#", "Blender", "Maya"],
-        "enlace": "https://ddd.uab.cat/pub/tfg/2024/303715/TFG_MartinezCorona_Asier.pdf",
+        "enlace": "https://github.com/parzival-von/CastellEmotionBuild",
+        "enlaceSecundario": {
+          "url": "https://ddd.uab.cat/pub/tfg/2024/303715/TFG_MartinezCorona_Asier.pdf",
+          "texto": i18next.t('projects.castellEmotion.secondaryLink')
+        },
         "media": {
           "imagenes": [
             "img/castellEmotion/castellEmotion1.webp",
