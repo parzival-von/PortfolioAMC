@@ -248,6 +248,8 @@ if (window.i18next) {
           .then((res) => res.text())
           .then((html) => {
             footer.innerHTML = html;
+            // Si i18next ya terminó antes de que llegara el footer, traducirlo ahora
+            if (window.i18next && i18next.isInitialized) translateAll();
           })
           .catch((err) => console.error("Error al cargar el footer:", err));
       } else {

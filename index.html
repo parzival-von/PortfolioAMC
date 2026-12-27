@@ -164,6 +164,8 @@
         .then((res) => res.text())
         .then((html) => {
           document.getElementById("footer").innerHTML = html;
+          // Si i18next ya terminó antes de que llegara el footer, traducirlo ahora
+          if (window.i18next && i18next.isInitialized) translateAll();
         });
 
       // Inicialización de i18next
