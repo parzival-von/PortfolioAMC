@@ -19,6 +19,9 @@
          y sube hasta 1 a la distancia que tiene arriba del todo (como mucho HUECO+BANDA).
    - Bajando, o parado después de bajar, la opacidad nunca sube: no reaparece a media
      página. Subiendo, sí.
+   - Un botón que arriba del todo cae detrás del texto (en móvil y portátil, Fotografía)
+     se oculta mientras se vea el texto. En ese caso el texto se desvanece antes, en la
+     primera décima parte del scroll, para que el botón se pueda pulsar enseguida.
    - prefers-reduced-motion: sin fundido gradual; el bloque se oculta o aparece de golpe.
    Solo cambia la opacidad: el h1 sigue en el árbol de accesibilidad. */
 (function () {
@@ -37,6 +40,7 @@
   var subiendo = false;
   var orbitaAnterior = null;
   var distanciaArriba = null; // distancia del botón más cercano arriba del todo, en reposo
+  var tapados = [];           // botones que arriba del todo quedan detrás del texto
   var anchoCh = {};
 
   // Ancho de 1ch con la fuente de las palabras de "Hola maker"
@@ -73,20 +77,15 @@
     return cajas.filter(function (c) { return c.right > c.left && c.bottom > c.top; });
   }
 
-  // Distancia en px del botón visible más cercano al texto (Infinity si no hay ninguno en pantalla)
-  function distanciaBotones() {
-    var cajas = cajasTexto();
-    var min = Infinity;
-    mv.querySelectorAll('.Hotspot[data-visible]').forEach(function (h) {
-      var b = h.getBoundingClientRect();
-      if (!b.width || b.bottom < 0 || b.top > innerHeight || b.right < 0 || b.left > innerWidth) return;
-      cajas.forEach(function (c) {
-        var dx = Math.max(c.left - b.right, b.left - c.right, 0);
-        var dy = Math.max(c.top - b.bottom, b.top - c.bottom, 0);
-        min = Math.min(min, Math.sqrt(dx * dx + dy * dy));
-      });
-    });
-    return min;
+  // Distancia en px de un botón al texto (Infinity si no está en pantalla)
+  function distancia(boton, cajas) {
+    var b = boton.getBoundingClientRect();
+    if (!b.width || b.bottom < 0 || b.top > innerHeight || b.right < 0 || b.left > innerWidth) return Infinity;
+    return cajas.reduce(function (min, c) {
+      var dx = Math.max(c.left - b.right, b.left - c.right, 0);
+      var dy = Math.max(c.top - b.bottom, b.top - c.bottom, 0);
+      return Math.min(min, Math.sqrt(dx * dx + dy * dy));
+    }, Infinity);
   }
 
   // ¿Se ha movido la cámara desde el fotograma anterior? (sigue interpolándose)
@@ -108,14 +107,20 @@
     var enMovimiento = camaraEnMovimiento();
     if (enMovimiento) programar(); // seguir midiendo hasta que la cámara se pare
 
-    var d = distanciaBotones();
+    var cajas = cajasTexto();
+    var botones = Array.prototype.slice.call(mv.querySelectorAll('.Hotspot[data-visible]'));
+    var arriba = y === 0 && !enMovimiento;
+    if (arriba) tapados = botones.filter(function (h) { return distancia(h, cajas) < HUECO; });
+    var d = botones.reduce(function (min, h) {
+      return tapados.indexOf(h) < 0 ? Math.min(min, distancia(h, cajas)) : min;
+    }, Infinity);
     var opacidad;
-    if (y === 0 && !enMovimiento) {
+    if (arriba) {
       opacidad = 1;
       if (d !== Infinity) distanciaArriba = d;
     } else {
       var scrollMax = document.documentElement.scrollHeight - innerHeight;
-      var recorrido = Math.max(Math.min(innerHeight * 0.5, scrollMax * 0.8), 1);
+      var recorrido = Math.max(Math.min(innerHeight * 0.5, scrollMax * (tapados.length ? 0.1 : 0.8)), 1);
       var base = 1 - y / recorrido;
       var banda = distanciaArriba !== null && distanciaArriba > HUECO ? Math.min(BANDA, distanciaArriba - HUECO) : BANDA;
       var cercania = (d - HUECO) / banda;
@@ -128,6 +133,9 @@
     if (reducido.matches) opacidad = opacidad > 0.5 ? 1 : 0;
     hero.style.opacity = opacidad;
     hero.classList.toggle('hero-oculto', opacidad === 0);
+    mv.querySelectorAll('.Hotspot').forEach(function (h) {
+      h.classList.toggle('tras-nombre', opacidad > 0 && tapados.indexOf(h) >= 0);
+    });
   }
 
   function programar() {
@@ -140,6 +148,7 @@
   function reiniciar() {
     ultimaOpacidad = 1;
     distanciaArriba = null;
+    tapados = [];
     programar();
   }
   // En el móvil la barra de direcciones cambia la altura al hacer scroll: eso no reinicia
