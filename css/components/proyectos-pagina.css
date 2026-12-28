@@ -152,11 +152,11 @@
 .programas li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.3rem;
+  font-weight: 600;
 }
+/* Mismas medidas que en Habilidades: 16px de alto (lo fija js/iconos.js) */
 .programas svg {
-  width: 1.5rem;
-  height: 1.5rem;
   flex: none;
 }
 

@@ -45,14 +45,6 @@
     return nodo;
   }
 
-  function icono(programa) {
-    var i = window.ICONOS_PROGRAMAS[programa];
-    if (!i) return null;
-    var caja = document.createElement('template');
-    caja.innerHTML = '<svg viewBox="' + i.caja + '" aria-hidden="true">' + i.dibujo + '</svg>';
-    return caja.content.firstChild;
-  }
-
   function mediosDe(p) {
     var m = p.media || {};
     var modelos = window.modelos3D.filter(function (x) { return x.proyecto === p.id; }).map(function (x) {
@@ -163,7 +155,7 @@
       var primero = mediosDe(p)[0];
       var imagen = primero.mini
         ? el('img', { src: primero.mini, alt: '', class: primero.tipo === 'modelo' ? 'es-modelo' : null })
-        : icono(p.programas[0]);
+        : iconoPrograma(p.programas[0]);
       var b = el('button', { type: 'button', 'aria-current': i === posicion ? 'true' : null }, [imagen, p.titulo]);
       b.addEventListener('click', function () { ir(tema, i); });
       return el('li', {}, b);
@@ -182,7 +174,7 @@
       el('h2', {}, p.titulo),
       el('p', {}, p.descripcion),
       el('h3', {}, t('ar.programsTitle') + ':'),
-      el('ul', { class: 'programas' }, p.programas.map(function (x) { return el('li', {}, [icono(x), x]); })),
+      el('ul', { class: 'programas' }, p.programas.map(function (x) { return el('li', {}, [iconoPrograma(x), x]); })),
       acciones
     );
   }

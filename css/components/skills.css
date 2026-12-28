@@ -64,3 +64,7 @@
   border-bottom: 5px solid var(--glass-border) !important;
 }
 
+/* Iconos de js/iconos.js, alineados con el texto como los de Font Awesome */
+.icono-programa {
+  vertical-align: -0.125em;
+}
