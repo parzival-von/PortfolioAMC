@@ -1,328 +1,283 @@
-console.log('[DEBUG] proyecto-loader.js: script ejecutándose');
+/* Página de proyectos (ar.html): pinta la vitrina 3D, el menú de categorías y los proyectos
+   a partir de js/proyectos.js, con los textos del idioma activo.
 
-// Elimina el bloque DOMContentLoaded y ejecuta el código principal directamente
-let proyectoSeleccionado = 0; // Nuevo: índice del proyecto seleccionado
-let temaActual = null; // Tema mostrado, para re-renderizar al cambiar de idioma
+   - Todos los proyectos están en la página, uno debajo de otro: solo hay un scroll.
+   - ar.html?tema=web (los botones del busto de la portada) baja hasta esa categoría y
+     ar.html#ajedrez-dune hasta ese proyecto, para poder enlazarlo directamente.
+   - En la vitrina hay un solo <model-viewer>, que cambia de modelo. No tiene zoom con la
+     rueda, para que no se quede con el scroll de la página; en táctil, el gesto vertical
+     también baja la página.
+   - Al cambiar de idioma se vuelve a pintar todo y se conservan el modelo y las imágenes
+     elegidas. */
+(function () {
+  'use strict';
 
-window.mostrarProyectos = mostrarProyectos;
-
-function mostrarProyectos(tema, idxSeleccionado = 0) {
-  const lista = document.getElementById("lista-proyectos");
-  const info = document.getElementById("project-info");
-  temaActual = tema;
-  proyectoSeleccionado = idxSeleccionado;
-
-  document.querySelectorAll(".Hotspot").forEach(btn => {
-    if (btn.dataset.tema === tema) {
-      btn.classList.add("active");
-    } else {
-      btn.classList.remove("active");
-    }
-  });
-
-  const proyectos = window.proyectosPorTema ? window.proyectosPorTema[tema] : undefined;
-  lista.innerHTML = "";
-  info.style.display = "none";
-
-  if (!proyectos || proyectos.length === 0) {
-    return;
-  }
-
-  proyectos.forEach((proy, i) => {
-    if (!proy) return;
-    const div = document.createElement("div");
-    div.className = "proyecto";
-    // Solo número centrado SIEMPRE, nunca imagen
-    const num = document.createElement('span');
-    num.className = 'proyecto-numero';
-    num.textContent = i + 1;
-    div.appendChild(num);
-    div.title = proy.titulo || '';
-    div.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (!proy) return;
-      mostrarInfo(proy);
-      document.querySelectorAll('.proyecto').forEach(p => p.classList.remove('proyecto-activo'));
-      div.classList.add('proyecto-activo');
-      proyectoSeleccionado = i;
-    });
-    lista.appendChild(div);
-  });
-  // Mostrar el proyecto seleccionado (por defecto el primero)
-  if (proyectos.length > 0 && proyectos[idxSeleccionado]) {
-    setTimeout(() => {
-      const activos = document.querySelectorAll('.proyecto');
-      if (activos[idxSeleccionado]) activos[idxSeleccionado].classList.add('proyecto-activo');
-    }, 0);
-    mostrarInfo(proyectos[idxSeleccionado]);
-  }
-}
-
-function mostrarInfo(proy) {
-  const info = document.getElementById("project-info");
-  // Feed Instagram especial
-  if (proy.instagramFeed) {
-    info.innerHTML = `
-      <div class="text-content">
-        <h3>${proy.titulo}</h3>
-        <p>${proy.descripcion}</p>
-        <a href="${proy.enlace}" target="_blank" class="btn btn-primary mt-2">Ver en Instagram</a>
-      </div>
-      <div class="media-content d-flex justify-content-center align-items-center">
-        <!-- Instagram embed: usuario real -->
-        <iframe src="https://www.instagram.com/ottermarc/embed" width="400" height="480" frameborder="0" scrolling="no" allowtransparency="true" style="border-radius:16px; background:#fff;"></iframe>
-      </div>
-    `;
-    info.style.display = "flex";
-    return;
-  }
-  // Iframe especial para galactic-assault
-  if (proy.titulo && proy.titulo.toLowerCase().includes('galactic assault')) {
-    // Mapeo de programas a iconos FontAwesome/Iconify
-    const iconos = {
-      'HTML5': '<i class="fab fa-html5"></i>',
-      'CSS3': '<i class="fab fa-css3-alt"></i>',
-      'JavaScript': '<i class="fab fa-js"></i>',
-      'Vercel': '<span class="iconify" data-icon="simple-icons:vercel"></span>',
-      'ChatGPT': '<span class="iconify" data-icon="simple-icons:openai"></span>',
-      'DALL·E': '<span class="iconify" data-icon="simple-icons:openai"></span>',
-      'AIVA': '<span class="iconify" data-icon="simple-icons:aiva"></span>',
-      'Ideogram.ai': '<span class="iconify" data-icon="simple-icons:ideogram"></span>',
-      'MyEdit': '<span class="iconify" data-icon="simple-icons:myedit"></span>',
-    };
-    info.innerHTML = `
-      <div class="text-content">
-        <h3>${proy.titulo}</h3>
-        <p>${proy.descripcion}</p>
-        <h5>${i18next.t('ar.programsTitle')}:</h5>
-        <div class="skill-list d-flex flex-wrap gap-2">
-          ${proy.programas.map(p => `<span class='badge-tech'>${iconos[p] || ''} ${p}</span>`).join(' ')}
-        </div>
-        <a href="${proy.enlace}" target="_blank" class="btn btn-primary mt-2">${i18next.t('ar.seeProject')}</a>
-      </div>
-      <div class="media-content">
-        <iframe src="https://galactic-assault.vercel.app" width="100%" height="600" style="border: none;" allowfullscreen></iframe>
-      </div>
-    `;
-    info.style.display = "flex";
-    return;
-  }
-  // Iframe especial para Unió de Fotògrafs Castellers
-  if (proy.titulo && proy.titulo.toLowerCase().includes('fotògrafs castellers')) {
-    // Mapeo de programas a iconos FontAwesome/Iconify
-    const iconos = {
-      'WordPress': '<i class="fab fa-wordpress"></i>',
-    };
-    info.innerHTML = `
-      <div class="text-content">
-        <h3>${proy.titulo}</h3>
-        <p>${proy.descripcion}</p>
-        <h5>${i18next.t('ar.programsTitle')}:</h5>
-        <div class="skill-list d-flex flex-wrap gap-2">
-          ${proy.programas.map(p => `<span class='badge-tech'>${iconos[p] || ''} ${p}</span>`).join(' ')}
-        </div>
-        <a href="${proy.enlace}" target="_blank" class="btn btn-primary mt-2">${i18next.t('ar.seeProject')}</a>
-      </div>
-      <div class="media-content">
-        <iframe src="https://asiercorona.es/wordpress14/" width="100%" height="600" style="border: none;" allowfullscreen></iframe>
-      </div>
-    `;
-    info.style.display = "flex";
-    return;
-  }
-  // Iframe especial para Notion App
-  if (proy.titulo && proy.titulo.toLowerCase().includes('notion app')) {
-    // Mapeo de programas a iconos FontAwesome/Iconify
-    const iconos = {
-      'Vue.js': '<i class="fab fa-vuejs"></i>',
-      'TailwindCSS': '<span class="iconify" data-icon="simple-icons:tailwindcss"></span>',
-      'TypeScript': '<i class="fas fa-code"></i>',
-      'Vite': '<i class="fas fa-bolt"></i>',
-    };
-    info.innerHTML = `
-      <div class="text-content">
-        <h3>${proy.titulo}</h3>
-        <p>${proy.descripcion}</p>
-        <h5>${i18next.t('ar.programsTitle')}:</h5>
-        <div class="skill-list d-flex flex-wrap gap-2">
-          ${proy.programas.map(p => `<span class='badge-tech'>${iconos[p] || ''} ${p}</span>`).join(' ')}
-        </div>
-        <a href="${proy.enlace}" target="_blank" class="btn btn-primary mt-2">${i18next.t('ar.seeProject')}</a>
-      </div>
-      <div class="media-content">
-        <iframe src="https://notionappasier.netlify.app/" width="100%" height="600" style="border: none;" allowfullscreen></iframe>
-      </div>
-    `;
-    info.style.display = "flex";
-    return;
-  }
-  if (!proy || !proy.programas || !proy.media || !proy.media.imagenes) {
-    info.innerHTML = '<div class="text-content">No hay información disponible para este proyecto.</div>';
-    info.style.display = "flex";
-    return;
-  }
-  // Mapeo de programas a iconos FontAwesome/Iconify
-  const iconos = {
-    // Font Awesome (Free)
-    'HTML5': '<i class="fab fa-html5"></i>',
-    'CSS3': '<i class="fab fa-css3-alt"></i>',
-    'JavaScript': '<i class="fab fa-js"></i>',
-    'TypeScript': '<i class="fab fa-js"></i>', // no hay ícono específico en FA
-    'Bootstrap': '<i class="fab fa-bootstrap"></i>',
-    'Vue.js': '<i class="fab fa-vuejs"></i>',
-    'WordPress': '<i class="fab fa-wordpress"></i>',
-    'Git': '<i class="fab fa-git-alt"></i>',
-    'Figma': '<i class="fab fa-figma"></i>',
-    'Diseño responsivo': '<i class="fas fa-mobile-alt"></i>',
-    'Jerarquía visual': '<i class="fas fa-eye"></i>',
-    'Accesibilidad': '<i class="fas fa-universal-access"></i>',
-    'Onshape': '<i class="fas fa-cube"></i>',
-    'Impresión 3D': '<i class="fas fa-print"></i>',
-    'WooCommerce': '<i class="fas fa-shopping-bag"></i>',
-    'PrestaShop': '<i class="fas fa-shopping-cart"></i>',
-    'C#': '<i class="fas fa-code"></i>',
-    'Arduino': '<i class="fas fa-microchip"></i>',
-    'Sketch': '<i class="fas fa-pencil-ruler"></i>',
-    'Vite': '<i class="fas fa-bolt"></i>',
-    'CNC': '<i class="fas fa-cogs"></i>', // O bien usar Iconify (láser, engranaje)
-
-    // Iconify (requiere <script src="https://code.iconify.design/3/iconify.min.js"></script>)
-    'TailwindCSS': '<span class="iconify" data-icon="simple-icons:tailwindcss"></span>',
-    'Unity': '<span class="iconify" data-icon="simple-icons:unity"></span>',
-    'XR Interaction Toolkit': '<span class="iconify" data-icon="mdi:virtual-reality"></span>',
-    'Vuforia': '<span class="iconify" data-icon="simple-icons:vuforia"></span>',
-    'Blender': '<span class="iconify" data-icon="simple-icons:blender"></span>',
-    'Maya': '<span class="iconify" data-icon="simple-icons:autodesk"></span>',
-    'ZBrush': '<span class="iconify" data-icon="ph:paint-brush-duotone"></span>',
-    'Rhinoceros': '<span class="iconify" data-icon="file-icons:rhinoceros"></span>', // Alternativa mejor visualizada
-    'Grasshopper': '<span class="iconify" data-icon="devicon:grasshopper"></span>', // Alternativa que sí carga
-    'Fusion 360': '<span class="iconify" data-icon="simple-icons:autodesk"></span>',
-    'AutoCAD': '<span class="iconify" data-icon="simple-icons:autodesk"></span>',
-    'Lightroom': '<span class="iconify" data-icon="simple-icons:adobelightroom"></span>',
-    'Photoshop': '<span class="iconify" data-icon="simple-icons:adobephotoshop"></span>'
+  var TEMAS = [
+    { id: 'interactivos', texto: 'ar.interactive' },
+    { id: 'web', texto: 'ar.web' },
+    { id: 'fabricacion', texto: 'ar.fabrication' },
+    { id: 'fotografia', texto: 'ar.photography' }
+  ];
+  var ICONOS = {
+    cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
+    anterior: '<path d="M15 5l-7 7 7 7"/>',
+    siguiente: '<path d="M9 5l7 7-7 7"/>'
   };
 
-  info.innerHTML = `
-    <div class="text-content">
-      <h3>${proy.titulo}</h3>
-      <p>${proy.descripcion}</p>
-      <h5>${i18next.t('ar.programsTitle')}:</h5>
-      <div class="skill-list d-flex flex-wrap gap-2">
-        ${proy.programas.map(p => `<span class="badge-tech">${iconos[p] || ''} ${p}</span>`).join(' ')}
-      </div>
-      ${proy.enlace ? `<a href="${proy.enlace}" target="_blank" rel="noopener" class="btn btn-primary mt-2">${i18next.t('ar.seeProject')}</a>` : ''}
-      ${proy.enlacesSecundarios && proy.enlacesSecundarios.length ? `<div class="project-secondary-links">
-        ${proy.enlacesSecundarios.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="project-secondary-link">${l.texto}</a>`).join('')}
-      </div>` : ''}
-    </div>
-    <div class="media-content">
-      ${proy.media.vimeo ? `<div class="video-embed mb-3">
-        <iframe src="https://player.vimeo.com/video/${proy.media.vimeo}?dnt=1&title=0&byline=0&portrait=0"
-          title="${proy.titulo} · Vimeo" loading="lazy" allow="fullscreen; picture-in-picture"
-          referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>` : ''}
-      <div class="mb-2">
-        ${proy.media.imagenes.map(img => `<img src="${img}" class="img-fluid rounded mb-2 project-img-zoom" alt="">`).join("")}
-      </div>
-      ${proy.media.video ?
-        (proy.titulo && proy.titulo.toLowerCase().includes('mitoia')
-          ? `<video muted playsinline autoplay loop width="100%" class="rounded" style="pointer-events:none;">
-              <source src="${proy.media.video}" type="video/mp4">
-              Tu navegador no soporta videos HTML5.
-            </video>`
-          : `<video controls width="100%" class="rounded">
-              <source src="${proy.media.video}" type="video/mp4">
-              Tu navegador no soporta videos HTML5.
-            </video>`
-        )
-      : ''}
-    </div>
-  `;
-  // Añadir funcionalidad de zoom a las imágenes
-  setTimeout(() => {
-    document.querySelectorAll('.project-img-zoom').forEach(img => {
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', function(e) {
-        e.stopPropagation();
-        if (!img.classList.contains('zoomed')) {
-          img.classList.add('zoomed');
-          img.style.position = 'fixed';
-          img.style.zIndex = '9999';
-          img.style.left = '50%';
-          img.style.top = '50%';
-          img.style.transform = 'translate(-50%, -50%) scale(1)';
-          img.style.width = 'auto';
-          img.style.height = 'auto';
-          img.style.maxWidth = '90vw';
-          img.style.maxHeight = '90vh';
-          img.style.boxShadow = '0 0 40px 10px rgba(0,0,0,0.7)';
-          img.style.background = '#fff';
-          img.style.borderRadius = '16px';
-          img.style.cursor = 'zoom-out';
-          document.body.style.overflow = 'hidden';
+  var vitrina = document.getElementById('modelos-3d');
+  var menu = document.getElementById('menu-categorias');
+  var contenedor = document.getElementById('lista-categorias');
+  var visor3D = vitrina.querySelector('model-viewer');
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var estrecho = window.matchMedia('(max-width: 768px)');
 
-          // Cerrar al hacer clic fuera
-          function closeZoom(ev) {
-            if (ev.target !== img) {
-              img.classList.remove('zoomed');
-              img.removeAttribute('style');
-              document.body.style.overflow = '';
-              img.removeEventListener('click', closeZoom, true);
-            }
-          }
-          setTimeout(() => {
-            document.addEventListener('click', closeZoom, true);
-          }, 0);
-        } else {
-          img.classList.remove('zoomed');
-          img.removeAttribute('style');
-          document.body.style.overflow = '';
-        }
-      });
-    });
-  }, 0);
-  info.style.display = "flex";
-}
+  var modeloActual = 0;
+  var medioActual = {}; // id de proyecto → posición del medio elegido
 
-document.querySelectorAll(".Hotspot").forEach(btn =>
-  btn.addEventListener("click", () => {
-    proyectoSeleccionado = 0;
-    mostrarProyectos(btn.dataset.tema, 0);
-  })
-);
-
-function waitForProyectosPorTema(cb) {
-  if (window.proyectosPorTema) {
-    cb();
-  } else {
-    setTimeout(() => waitForProyectosPorTema(cb), 30);
+  function t(clave) {
+    return i18next.t(clave);
   }
-}
 
-// --- Detectar parámetro tema en la URL ---
-const params = new URLSearchParams(window.location.search);
-const temaURL = params.get("tema");
+  // Crea un elemento: el('a', { href: '…', class: '…' }, 'texto' | [hijos])
+  function el(etiqueta, atributos, hijos) {
+    var nodo = document.createElement(etiqueta);
+    Object.keys(atributos || {}).forEach(function (k) {
+      if (atributos[k] !== null && atributos[k] !== undefined) nodo.setAttribute(k, atributos[k]);
+    });
+    [].concat(hijos === undefined ? [] : hijos).forEach(function (h) {
+      if (h) nodo.append(h);
+    });
+    return nodo;
+  }
 
-// --- Renderizado ÚNICO y ROBUSTO ---
-waitForProyectosPorTema(() => {
-  mostrarProyectos(
-    temaURL && ["interactivos", "web", "fabricacion", "fotografia"].includes(temaURL)
-      ? temaURL
-      : "interactivos",
-    0
-  );
-});
+  /* ---------- Vitrina 3D ---------- */
+  function mostrarModelo(i) {
+    var m = window.modelos3D[i];
+    modeloActual = i;
+    if (visor3D.getAttribute('src') !== m.src) {
+      // En pantallas estrechas, la distancia automática: el modelo cabe entero a lo ancho
+      visor3D.setAttribute('camera-orbit', estrecho.matches ? m.camara.replace(/\S+$/, 'auto') : m.camara);
+      visor3D.setAttribute('src', m.src);
+      if (visor3D.jumpCameraToGoal) {
+        visor3D.resetTurntableRotation(0);
+        visor3D.jumpCameraToGoal();
+      }
+    }
+    visor3D.setAttribute('alt', m.nombre + '. ' + m.descripcion);
+    vitrina.querySelector('.vitrina-ficha h2').textContent = m.nombre;
+    vitrina.querySelector('.vitrina-ficha p').textContent = m.descripcion;
+    vitrina.querySelector('.vitrina-ficha a').href = '#' + m.proyecto;
+    vitrina.querySelectorAll('.vitrina-lista button').forEach(function (b, j) {
+      b.setAttribute('aria-pressed', String(i === j));
+    });
+  }
 
-console.log('¿Existe window.getProyectosPorTema?', typeof window.getProyectosPorTema);
-console.log('¿Existe window.proyectosPorTema?', window.proyectosPorTema);
-console.log('¿Claves de proyectosPorTema?', window.proyectosPorTema ? Object.keys(window.proyectosPorTema) : 'No definido');
+  function pintarVitrina() {
+    var lista = vitrina.querySelector('.vitrina-lista');
+    lista.replaceChildren.apply(lista, window.modelos3D.map(function (m, i) {
+      var boton = el('button', { type: 'button', 'aria-label': m.nombre, title: m.nombre },
+        el('img', { src: m.miniatura, alt: '', width: 320, height: 240 }));
+      boton.addEventListener('click', function () { mostrarModelo(i); });
+      return el('li', {}, boton);
+    }));
+    mostrarModelo(modeloActual);
+  }
 
-// Al cambiar de idioma, proyectos.js regenera los textos; volver a pintar el mismo proyecto.
-// (El listener de proyectos.js se registra antes, así que los datos ya están actualizados.)
-if (window.i18next) {
-  i18next.on('languageChanged', () => {
-    if (temaActual) mostrarProyectos(temaActual, proyectoSeleccionado);
+  function ajustarGiro() {
+    visor3D.toggleAttribute('auto-rotate', !reducido.matches);
+  }
+
+  /* ---------- Imagen ampliada ---------- */
+  var visor = el('dialog', { class: 'visor' });
+  var visorImg = el('img', { alt: '' });
+  var visorFotos = [];
+  var visorPos = 0;
+
+  function botonVisor(nombre, accion) {
+    var b = el('button', { type: 'button', class: 'visor-' + nombre });
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[nombre] + '</svg>';
+    b.addEventListener('click', accion);
+    return b;
+  }
+  function moverVisor(paso) {
+    visorPos = (visorPos + paso + visorFotos.length) % visorFotos.length;
+    visorImg.src = visorFotos[visorPos].src;
+    visorImg.alt = visorFotos[visorPos].alt;
+  }
+  var bCerrar = botonVisor('cerrar', function () { visor.close(); });
+  var bAnterior = botonVisor('anterior', function () { moverVisor(-1); });
+  var bSiguiente = botonVisor('siguiente', function () { moverVisor(1); });
+  visor.append(visorImg, bAnterior, bSiguiente, bCerrar);
+  visor.addEventListener('click', function (e) {
+    if (e.target === visor || e.target === visorImg) visor.close();
   });
-}
+  visor.addEventListener('keydown', function (e) {
+    if (visorFotos.length < 2) return;
+    if (e.key === 'ArrowLeft') moverVisor(-1);
+    if (e.key === 'ArrowRight') moverVisor(1);
+  });
+  // Con el visor abierto, la página de detrás no se mueve
+  visor.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  document.body.append(visor);
 
-// --- CIERRE CORRECTO DEL BLOQUE PRINCIPAL ---
+  function abrirVisor(fotos, pos) {
+    visorFotos = fotos;
+    visorPos = pos;
+    moverVisor(0);
+    bCerrar.setAttribute('aria-label', t('ar.close'));
+    bAnterior.setAttribute('aria-label', t('ar.prev'));
+    bSiguiente.setAttribute('aria-label', t('ar.next'));
+    bAnterior.hidden = bSiguiente.hidden = fotos.length < 2;
+    document.documentElement.style.overflow = 'hidden';
+    visor.showModal();
+  }
+
+  /* ---------- Proyectos ---------- */
+  function mediosDe(p) {
+    var m = p.media || {};
+    var fotos = (m.imagenes || []).map(function (src, i) {
+      return { tipo: 'imagen', src: src, mini: src, alt: p.titulo + ' · ' + t('ar.image') + ' ' + (i + 1) };
+    });
+    var videos = [];
+    if (m.vimeo) videos.push({ tipo: 'vimeo', src: m.vimeo, mini: fotos[0] && fotos[0].src });
+    if (m.video) videos.push({ tipo: 'video', src: m.video, mini: m.poster || (fotos[0] && fotos[0].src) });
+    return m.vimeo ? videos.concat(fotos) : fotos.concat(videos);
+  }
+
+  function pintarMedio(escenario, p, medios, i) {
+    var medio = medios[i];
+    var nodo;
+    if (medio.tipo === 'vimeo') {
+      nodo = el('iframe', {
+        src: 'https://player.vimeo.com/video/' + medio.src + '?dnt=1&title=0&byline=0&portrait=0',
+        title: p.titulo + ' · Vimeo', loading: 'lazy', allow: 'fullscreen; picture-in-picture',
+        referrerpolicy: 'strict-origin-when-cross-origin'
+      });
+    } else if (medio.tipo === 'video') {
+      nodo = el('video', { src: medio.src, poster: medio.mini, controls: '', playsinline: '', preload: 'none', 'aria-label': p.titulo + ' · ' + t('ar.video') });
+    } else {
+      var img = el('img', { alt: medio.alt, loading: 'lazy', decoding: 'async' });
+      img.addEventListener('load', function () {
+        var proporcion = img.naturalWidth / img.naturalHeight;
+        img.classList.toggle('llena', proporcion > 1.5 && proporcion < 1.9);
+      });
+      img.src = medio.src;
+      nodo = el('button', { type: 'button', 'aria-label': t('ar.enlarge') + ': ' + medio.alt }, img);
+      nodo.addEventListener('click', function () {
+        var fotos = medios.filter(function (x) { return x.tipo === 'imagen'; });
+        abrirVisor(fotos, fotos.indexOf(medio));
+      });
+    }
+    escenario.replaceChildren(nodo);
+  }
+
+  function pintarMedios(p) {
+    if (p.instagramFeed) {
+      return el('div', { class: 'escenario escenario-instagram' }, el('iframe', {
+        src: 'https://www.instagram.com/ottermarc/embed', title: 'Instagram · @ottermarc', loading: 'lazy', scrolling: 'no'
+      }));
+    }
+    var medios = mediosDe(p);
+    var escenario = el('div', { class: 'escenario' });
+    var tira = medios.length > 1 ? el('ul', { class: 'tira' }) : null;
+
+    function elegir(i) {
+      medioActual[p.id] = i;
+      pintarMedio(escenario, p, medios, i);
+      if (tira) tira.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-pressed', String(i === j)); });
+    }
+    if (tira) {
+      medios.forEach(function (m, i) {
+        var esVideo = m.tipo !== 'imagen';
+        var b = el('button', { type: 'button', class: esVideo ? 'es-video' : null, 'aria-label': esVideo ? p.titulo + ' · ' + t('ar.video') : m.alt },
+          m.mini && el('img', { src: m.mini, alt: '', loading: 'lazy', decoding: 'async' }));
+        b.addEventListener('click', function () { elegir(i); });
+        tira.append(el('li', {}, b));
+      });
+    }
+    elegir(medioActual[p.id] || 0);
+    return el('div', {}, [escenario, tira]);
+  }
+
+  function pintarProyecto(p) {
+    var acciones = el('div', { class: 'acciones' });
+    if (p.enlace) acciones.append(el('a', { class: 'boton', href: p.enlace, target: '_blank', rel: 'noopener' }, p.enlaceTexto || t('ar.seeProject')));
+    var modelo = window.modelos3D.findIndex(function (m) { return m.proyecto === p.id; });
+    if (modelo > -1) {
+      var ver3D = el('a', { class: 'boton boton-linea', href: '#modelos-3d' }, t('ar.viewModel'));
+      ver3D.addEventListener('click', function () { mostrarModelo(modelo); });
+      acciones.append(ver3D);
+    }
+    (p.enlacesSecundarios || []).forEach(function (l) {
+      acciones.append(el('a', { class: 'enlace', href: l.url, target: '_blank', rel: 'noopener' }, l.texto));
+    });
+    return el('article', { class: 'ficha-proyecto', id: p.id }, [
+      pintarMedios(p),
+      el('div', { class: 'ficha-texto' }, [
+        el('h3', {}, p.titulo),
+        el('p', {}, p.descripcion),
+        el('ul', { class: 'programas', 'aria-label': t('ar.programsTitle') }, p.programas.map(function (x) { return el('li', {}, x); })),
+        acciones
+      ])
+    ]);
+  }
+
+  function pintarCategorias() {
+    contenedor.replaceChildren.apply(contenedor, TEMAS.map(function (tema) {
+      return el('section', { class: 'categoria', id: tema.id, 'aria-labelledby': 'titulo-' + tema.id },
+        el('div', { class: 'contenido' }, [el('h2', { id: 'titulo-' + tema.id }, t(tema.texto))]
+          .concat((window.proyectosPorTema[tema.id] || []).map(pintarProyecto))));
+    }));
+  }
+
+  /* ---------- Menú: marca la categoría que se está viendo ---------- */
+  var pendiente = false;
+  function marcarCategoria() {
+    pendiente = false;
+    var linea = innerHeight * 0.45; // la categoría que ocupa la parte alta de la ventana
+    var actual = 'modelos-3d';
+    TEMAS.forEach(function (tema) {
+      var s = document.getElementById(tema.id);
+      if (s && s.getBoundingClientRect().top <= linea) actual = tema.id;
+    });
+    // Al final de la página manda la última, aunque sea corta
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) actual = TEMAS[TEMAS.length - 1].id;
+    menu.querySelectorAll('a').forEach(function (a) {
+      var activo = a.hash === '#' + actual;
+      if (activo === (a.getAttribute('aria-current') === 'true')) return;
+      a.toggleAttribute('aria-current', activo);
+      if (!activo) return;
+      a.setAttribute('aria-current', 'true');
+      // En móvil, el menú se desplaza en horizontal hasta la categoría activa
+      var fila = a.parentElement;
+      fila.scrollTo({ left: a.offsetLeft - (fila.clientWidth - a.offsetWidth) / 2, behavior: reducido.matches ? 'auto' : 'smooth' });
+    });
+  }
+  function programar() {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(marcarCategoria);
+  }
+
+  function pintar() {
+    menu.setAttribute('aria-label', t('ar.sections'));
+    pintarVitrina();
+    pintarCategorias();
+    programar();
+  }
+
+  pintar();
+  ajustarGiro();
+  reducido.addEventListener('change', ajustarGiro);
+  addEventListener('scroll', programar, { passive: true });
+  addEventListener('resize', programar);
+
+  // Destino inicial: ?tema=… o #proyecto (el navegador no lo encuentra solo: se pinta después)
+  var tema = new URLSearchParams(location.search).get('tema');
+  var destino = document.getElementById(location.hash.slice(1)) ||
+    (TEMAS.some(function (x) { return x.id === tema; }) && document.getElementById(tema));
+  if (destino) destino.scrollIntoView({ behavior: 'instant' });
+
+  // proyectos.js registra antes su listener, así que aquí los textos ya están actualizados
+  i18next.on('languageChanged', pintar);
+})();

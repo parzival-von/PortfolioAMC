@@ -98,7 +98,42 @@
     "fabrication": "Digital Fabrication",
     "photography": "Photography",
     "programsTitle": "Used programs",
-    "seeProject": "See Project"
+    "seeProject": "See Project",
+    "models": "3D Models",
+    "dragHint": "Drag to rotate",
+    "viewAr": "View in your space",
+    "viewModel": "View in 3D",
+    "goProject": "See the project",
+    "linkGithub": "View on GitHub",
+    "linkWeb": "Visit the website",
+    "linkGame": "Play",
+    "linkPdf": "Read the report (PDF)",
+    "linkInstagram": "View on Instagram",
+    "enlarge": "Enlarge image",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "image": "Image",
+    "video": "Video",
+    "sections": "Project categories"
+  },
+  "models": {
+    "ajedrez": {
+      "title": "Dune Chess",
+      "desc": "The board and its 32 pieces on the granite table."
+    },
+    "piezas": {
+      "title": "The pieces",
+      "desc": "King, queen, bishop, knight, rook and pawn, in rammed earth and obsidian."
+    },
+    "piggy": {
+      "title": "Piggy",
+      "desc": "One of the three astronauts in OrbiTails."
+    },
+    "recursos": {
+      "title": "Crystals and gears",
+      "desc": "Materials you collect in OrbiTails to build your base."
+    }
   },
   "projects": {
     "castellEmotion": {

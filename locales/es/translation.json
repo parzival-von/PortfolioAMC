@@ -98,7 +98,42 @@
     "fabrication": "Fabricación Digital",
     "photography": "Fotografía",
     "programsTitle": "Programas utilizados",
-    "seeProject": "Ver Proyecto"
+    "seeProject": "Ver Proyecto",
+    "models": "Modelos 3D",
+    "dragHint": "Arrastra para girarlo",
+    "viewAr": "Ver en tu espacio",
+    "viewModel": "Ver en 3D",
+    "goProject": "Ver el proyecto",
+    "linkGithub": "Ver en GitHub",
+    "linkWeb": "Abrir la web",
+    "linkGame": "Jugar",
+    "linkPdf": "Ver la memoria (PDF)",
+    "linkInstagram": "Ver en Instagram",
+    "enlarge": "Ampliar imagen",
+    "close": "Cerrar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "image": "Imagen",
+    "video": "Vídeo",
+    "sections": "Categorías de proyectos"
+  },
+  "models": {
+    "ajedrez": {
+      "title": "Ajedrez Dune",
+      "desc": "El tablero con sus 32 piezas sobre la mesa de granito."
+    },
+    "piezas": {
+      "title": "Las piezas",
+      "desc": "Rey, reina, alfil, caballo, torre y peón, en tierra compactada y obsidiana."
+    },
+    "piggy": {
+      "title": "Piggy",
+      "desc": "Uno de los tres astronautas de OrbiTails."
+    },
+    "recursos": {
+      "title": "Cristales y engranajes",
+      "desc": "Materiales que se recogen en OrbiTails para construir la base."
+    }
   },
   "projects": {
     "castellEmotion": {

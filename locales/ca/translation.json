@@ -98,7 +98,42 @@
     "fabrication": "Fabricació Digital",
     "photography": "Fotografia",
     "programsTitle": "Programes utilitzats",
-    "seeProject": "Veure projecte"
+    "seeProject": "Veure projecte",
+    "models": "Models 3D",
+    "dragHint": "Arrossega per girar-lo",
+    "viewAr": "Veure'l al teu espai",
+    "viewModel": "Veure en 3D",
+    "goProject": "Veure el projecte",
+    "linkGithub": "Veure a GitHub",
+    "linkWeb": "Obrir el web",
+    "linkGame": "Jugar",
+    "linkPdf": "Veure la memòria (PDF)",
+    "linkInstagram": "Veure a Instagram",
+    "enlarge": "Ampliar la imatge",
+    "close": "Tancar",
+    "prev": "Anterior",
+    "next": "Següent",
+    "image": "Imatge",
+    "video": "Vídeo",
+    "sections": "Categories de projectes"
+  },
+  "models": {
+    "ajedrez": {
+      "title": "Escacs Dune",
+      "desc": "El tauler amb les seves 32 peces sobre la taula de granit."
+    },
+    "piezas": {
+      "title": "Les peces",
+      "desc": "Rei, reina, alfil, cavall, torre i peó, en terra compactada i obsidiana."
+    },
+    "piggy": {
+      "title": "Piggy",
+      "desc": "Un dels tres astronautes d’OrbiTails."
+    },
+    "recursos": {
+      "title": "Cristalls i engranatges",
+      "desc": "Materials que es recullen a OrbiTails per construir la base."
+    }
   },
   "projects": {
     "castellEmotion": {

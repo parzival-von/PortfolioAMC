@@ -1,0 +1,501 @@
+/* Página de proyectos (ar.html).
+   Todo va en el flujo normal de la página: un único scroll vertical, sin cajas con scroll
+   propio. La vitrina 3D arriba y, debajo, los proyectos por categorías. */
+
+.pagina-proyectos {
+  --cabecera: 57px;        /* alto del header fijo */
+  --menu: 53px;            /* alto del menú de categorías */
+  --linea: rgba(255, 255, 255, 0.12);
+  --suave: #b9c0cf;        /* texto secundario */
+  --superficie: #161a24;
+  --ancho: 1240px;
+  --margen: clamp(1rem, 4vw, 3rem);
+}
+
+.pagina-proyectos .contenido {
+  width: 100%;
+  max-width: calc(var(--ancho) + 2 * var(--margen));
+  margin: 0 auto;
+  padding: 0 var(--margen);
+}
+
+.pagina-proyectos :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* El header (y el que lleva dentro) traen relleno; aquí la página empieza justo debajo */
+.pagina-proyectos-body {
+  padding-top: 57px;
+}
+.pagina-proyectos-body header {
+  padding: 0;
+}
+
+/* ---------- Vitrina 3D ---------- */
+.vitrina {
+  position: relative;
+  padding: 0;
+  scroll-margin-top: var(--cabecera);
+  background: radial-gradient(ellipse 60% 70% at 58% 48%, #2b3a5c 0%, #1a2030 55%, #12151d 100%);
+}
+
+.vitrina-escena {
+  position: relative;
+  height: clamp(460px, calc(100svh - var(--cabecera) - var(--menu)), 820px);
+}
+
+.vitrina model-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: var(--color-primary);
+  outline-offset: -4px;
+  cursor: grab;
+}
+.vitrina model-viewer:active {
+  cursor: grabbing;
+}
+
+.vitrina-ar {
+  position: absolute;
+  right: var(--margen);
+  top: 1.25rem;
+}
+
+/* El texto va encima de la escena, pero deja pasar el arrastre al modelo */
+.vitrina-texto {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.vitrina-texto .contenido {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(1.5rem, 5vh, 3.5rem);
+  padding-bottom: clamp(1.25rem, 4vh, 2.5rem);
+}
+.vitrina-texto :is(a, button) {
+  pointer-events: auto;
+}
+
+.vitrina h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.vitrina-pie {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.vitrina-ficha {
+  max-width: 22rem;
+}
+.vitrina-ficha h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+}
+.vitrina-ficha p {
+  margin: 0 0 0.9rem;
+  color: #dbe0ea;
+  line-height: 1.5;
+}
+
+.vitrina-lista {
+  list-style: none;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+.vitrina-lista button {
+  display: block;
+  width: 112px;
+  padding: 0;
+  border: 2px solid var(--linea);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(18, 21, 29, 0.7);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.vitrina-lista button:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.vitrina-lista button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: rgba(34, 114, 255, 0.22);
+}
+.vitrina-lista img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+/* ---------- Menú de categorías ---------- */
+.menu-categorias {
+  position: sticky;
+  top: var(--cabecera);
+  z-index: 20;
+  background: var(--color-bg);
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+}
+.menu-categorias .contenido {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.menu-categorias .contenido::-webkit-scrollbar {
+  display: none;
+}
+.menu-categorias a {
+  flex: none;
+  padding: 0.85rem 0 calc(0.85rem - 3px);
+  border-bottom: 3px solid transparent;
+  color: var(--suave);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.menu-categorias a:hover {
+  color: #fff;
+}
+.menu-categorias a[aria-current="true"] {
+  color: #fff;
+  border-bottom-color: var(--color-primary);
+}
+.menu-categorias a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- Categorías y proyectos ---------- */
+.categoria {
+  padding: clamp(3rem, 8vh, 5.5rem) 0 0;
+  scroll-margin-top: calc(var(--cabecera) + var(--menu) - 1rem);
+}
+.categoria:last-child {
+  padding-bottom: clamp(4rem, 10vh, 7rem);
+}
+.categoria > .contenido > h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 1.75rem;
+}
+
+.ficha-proyecto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--linea);
+  scroll-margin-top: calc(var(--cabecera) + var(--menu));
+}
+
+.ficha-texto h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  margin: 0 0 0.85rem;
+}
+.ficha-texto p {
+  margin: 0 0 1.25rem;
+  color: #dbe0ea;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.programas {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+.programas li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  color: var(--suave);
+  background: rgba(22, 26, 36, 0.8);
+  font-size: 0.875rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  background: #1d63e0;
+  border-color: #1d63e0;
+  color: #fff;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.boton:hover {
+  background: #174fb5;
+  border-color: #174fb5;
+  color: #fff;
+}
+.boton-linea {
+  background: rgba(18, 21, 29, 0.6);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.boton-linea:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+.enlace {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+}
+.enlace:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+/* ---------- Medios de un proyecto ---------- */
+.escenario {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--superficie);
+}
+.escenario :is(iframe, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+.escenario video {
+  object-fit: contain;
+}
+.escenario button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.escenario button:focus-visible {
+  outline-offset: -4px;
+}
+.escenario img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Imágenes de proporción parecida a la del marco: lo llenan (la completa, al ampliar) */
+.escenario img.llena {
+  object-fit: cover;
+  object-position: top;
+}
+
+.tira {
+  list-style: none;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+.tira li {
+  flex: 0 1 92px;
+}
+.tira button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--superficie);
+  cursor: pointer;
+}
+.tira img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+  transition: opacity 0.2s;
+}
+.tira button:hover img,
+.tira button[aria-pressed="true"] img {
+  opacity: 1;
+}
+.tira button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+/* Triángulo de reproducción en las miniaturas de vídeo */
+.tira .es-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M11 8.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+.escenario-instagram {
+  aspect-ratio: auto;
+  height: 620px;
+  background: #fff;
+}
+.escenario-instagram iframe {
+  background: #fff;
+}
+
+/* ---------- Imagen ampliada ---------- */
+.visor {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: rgba(10, 12, 17, 0.96);
+  color: #fff;
+}
+.visor img {
+  width: 100%;
+  height: 100%;
+  padding: 4.5rem clamp(1rem, 6vw, 5.5rem) 1.5rem;
+  object-fit: contain;
+}
+.visor button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(18, 21, 29, 0.8);
+  color: #fff;
+  cursor: pointer;
+}
+.visor button:hover {
+  border-color: #fff;
+}
+.visor button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.visor svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.visor-cerrar { top: 12px; right: 12px; }
+.visor-anterior { top: calc(50% - 24px); left: 12px; }
+.visor-siguiente { top: calc(50% - 24px); right: 12px; }
+.visor button[hidden] { display: none; }
+
+/* ---------- Tableta y móvil ---------- */
+@media (max-width: 991px) {
+  .ficha-proyecto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* El texto deja de ir encima: título, modelo, miniaturas y ficha en columna */
+  .vitrina-escena {
+    height: auto;
+  }
+  .vitrina model-viewer {
+    position: relative;
+    height: min(52svh, 440px);
+  }
+  .vitrina-texto {
+    position: static;
+  }
+  .vitrina-escena {
+    display: flex;
+    flex-direction: column;
+  }
+  .vitrina-texto,
+  .vitrina-texto .contenido {
+    display: contents;
+  }
+  .vitrina h1 {
+    order: -1;
+    padding: 1.5rem var(--margen) 0;
+  }
+  .vitrina-pie {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 0 var(--margen) 2rem;
+    pointer-events: auto;
+  }
+  .vitrina-lista {
+    gap: 0.5rem;
+  }
+  .vitrina-lista li {
+    flex: 1 1 0;
+    max-width: 112px;
+  }
+  .vitrina-lista button {
+    width: 100%;
+  }
+  .vitrina-ficha {
+    max-width: none;
+  }
+  .vitrina-ar {
+    top: auto;
+    bottom: 0.75rem;
+  }
+  .escenario-instagram {
+    height: 480px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.pagina-proyectos) {
+    scroll-behavior: smooth;
+  }
+}

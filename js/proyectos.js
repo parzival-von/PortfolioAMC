@@ -1,13 +1,14 @@
-console.log('proyectos.js cargado');
 // Esperar a que i18next esté disponible antes de definir proyectosPorTema
 function getProyectosPorTema() {
   return {
     "interactivos": [
       {
+        "id": "castellemotion", // ancla: ar.html#castellemotion
         "titulo": i18next.t('projects.castellEmotion.title'),
         "descripcion": i18next.t('projects.castellEmotion.desc'),
         "programas": ["Unity", "C#", "Blender", "Maya"],
         "enlace": "https://github.com/parzival-von/CastellEmotionBuild",
+        "enlaceTexto": i18next.t('ar.linkGithub'),
         "enlacesSecundarios": [
           { "url": "https://vimeo.com/1102987972", "texto": i18next.t('projects.castellEmotion.gameplayLink') },
           { "url": "https://ddd.uab.cat/pub/tfg/2024/303715/TFG_MartinezCorona_Asier.pdf", "texto": i18next.t('projects.castellEmotion.secondaryLink') }
@@ -23,6 +24,7 @@ function getProyectosPorTema() {
         }
       },
       {
+        "id": "orbitails", // ancla: ar.html#orbitails
         "titulo": i18next.t('projects.orbitails.title'),
         "descripcion": i18next.t('projects.orbitails.desc'),
         "programas": [
@@ -31,6 +33,7 @@ function getProyectosPorTema() {
           "Blender"
         ],
         "enlace": "https://github.com/Videogamo/IOD_OrbiTails",
+        "enlaceTexto": i18next.t('ar.linkGithub'),
         "media": {
           "imagenes": [
             "img/orbiTails/orbitails1.webp",
@@ -41,6 +44,7 @@ function getProyectosPorTema() {
         }
       },
       {
+        "id": "ajedrez-dune", // ancla: ar.html#ajedrez-dune
         "titulo": i18next.t('projects.ajedrezDune.title'),
         "descripcion": i18next.t('projects.ajedrezDune.desc'),
         "programas": [
@@ -49,26 +53,30 @@ function getProyectosPorTema() {
           "Maya"
         ],
         "enlace": "https://github.com/parzival-von/ProyectoAjedrez",
+        "enlaceTexto": i18next.t('ar.linkGithub'),
         "media": {
           "imagenes": [
             "img/ajedrezDune/Escenario.webp",
             "img/ajedrezDune/Ajedrez2.webp"
           ],
-          "video": "https://asiercorona.es/video/AsierAjedrezRender_10001_1.mp4" // De momento desde IONOS (57 MB, fuera de git)
+          "video": "https://asiercorona.es/video/AsierAjedrezRender_10001_1.mp4", "poster": "img/ajedrezDune/Ajedrez2.webp" // De momento desde IONOS (57 MB, fuera de git)
         }
       }
     ],
     "web": [
       {
+        "id": "fotografs-castellers", // ancla: ar.html#fotografs-castellers
         "titulo": i18next.t('projects.fotografs.title'),
         "descripcion": i18next.t('projects.fotografs.desc'),
         "programas": ["WordPress"],
         "enlace": "https://asiercorona.es/wordpress14/",
+        "enlaceTexto": i18next.t('ar.linkWeb'),
         "media": {
-          "imagenes": ["img/webFotografs/fotografsCastellers1.png"]
+          "imagenes": ["img/webFotografs/fotografsCastellers.webp"]
         }
       },
       {
+        "id": "galactic-assault", // ancla: ar.html#galactic-assault
         "titulo": i18next.t('projects.galactic.title'),
         "descripcion": i18next.t('projects.galactic.desc'),
         "programas": [
@@ -83,11 +91,13 @@ function getProyectosPorTema() {
           "MyEdit"
         ],
         "enlace": "https://galactic-assault.vercel.app",
+        "enlaceTexto": i18next.t('ar.linkGame'),
         "media": {
-          "imagenes": ["img/galacticAssault/galacticAssault1.png"]
+          "imagenes": ["img/galacticAssault/galacticAssault.webp"]
         }
       },
       {
+        "id": "notion-app", // ancla: ar.html#notion-app
         "titulo": i18next.t('projects.notion.title'),
         "descripcion": i18next.t('projects.notion.desc'),
         "programas": [
@@ -97,13 +107,15 @@ function getProyectosPorTema() {
           "Vite"
         ],
         "enlace": "https://notionappasier.netlify.app/",
+        "enlaceTexto": i18next.t('ar.linkWeb'),
         "media": {
-          "imagenes": ["img/notionApp/notionApp.png"]
+          "imagenes": ["img/notionApp/notionApp.webp"]
         }
       }
     ],
     "fabricacion": [
       {
+        "id": "lampara-modular", // ancla: ar.html#lampara-modular
         "titulo": i18next.t('projects.lampara.title'),
         "descripcion": i18next.t('projects.lampara.desc'),
         "programas": [
@@ -112,6 +124,7 @@ function getProyectosPorTema() {
           "Impresión 3D"
         ],
         "enlace": "/img/lamparaModular/memoriaLamparaModular.pdf",
+        "enlaceTexto": i18next.t('ar.linkPdf'),
         "media": {
           "imagenes": [
             "img/lamparaModular/Lampara_componentes.png",
@@ -121,6 +134,7 @@ function getProyectosPorTema() {
         }
       },
       {
+        "id": "mito-ia", // ancla: ar.html#mito-ia
         "titulo": i18next.t('projects.mitoia.title'),
         "descripcion": i18next.t('projects.mitoia.desc'),
         "programas": [
@@ -139,16 +153,18 @@ function getProyectosPorTema() {
             "img/mitoIA/mitoIA2.jpeg",
             "img/mitoIA/mitoIA1.jpeg"
           ],
-          "video": "https://asiercorona.es/img/mitoIA/mitoIA.mp4" // De momento desde IONOS (32 MB, fuera de git)
+          "video": "https://asiercorona.es/img/mitoIA/mitoIA.mp4", "poster": "img/mitoIA/mitoIA1.jpeg" // De momento desde IONOS (32 MB, fuera de git)
         }
       }
     ],
     "fotografia": [
       {
+        "id": "instagram", // ancla: ar.html#instagram
         "titulo": i18next.t('projects.instagram.title'),
         "descripcion": i18next.t('projects.instagram.desc'),
         "programas": ["Lightroom", "Photoshop"],
         "enlace": "https://instagram.com/ottermarc",
+        "enlaceTexto": i18next.t('ar.linkInstagram'),
         "media": {
           "imagenes": [],
           "video": ""
@@ -158,11 +174,28 @@ function getProyectosPorTema() {
     ]
   };
 }
+// Vitrina 3D. Para añadir un modelo: el .glb en assets/models/, su miniatura en
+// img/modelos/, sus textos en locales/*/translation.json (models.*) y una entrada aquí.
+//   camara: ángulo horizontal, vertical y distancia iniciales (camera-orbit de model-viewer)
+//   proyecto: id del proyecto al que pertenece
+function getModelos3D() {
+  return [
+    { "id": "ajedrez", "src": "assets/models/ajedrez-dune.glb", "camara": "40deg 62deg 85%", "proyecto": "ajedrez-dune" },
+    { "id": "piezas", "src": "assets/models/ajedrez-piezas.glb", "camara": "20deg 72deg 80%", "proyecto": "ajedrez-dune" },
+    { "id": "piggy", "src": "assets/models/orbitails-piggy.glb", "camara": "20deg 80deg 108%", "proyecto": "orbitails" },
+    { "id": "recursos", "src": "assets/models/orbitails-recursos.glb", "camara": "15deg 68deg 90%", "proyecto": "orbitails" }
+  ].map(function (m) {
+    m.nombre = i18next.t('models.' + m.id + '.title');
+    m.descripcion = i18next.t('models.' + m.id + '.desc');
+    m.miniatura = 'img/modelos/' + m.id + '.webp';
+    return m;
+  });
+}
 window.getProyectosPorTema = getProyectosPorTema;
 let proyectosPorTema;
 function setProyectosPorTema() {
   window.proyectosPorTema = proyectosPorTema = getProyectosPorTema();
-  console.log('proyectosPorTema (setProyectosPorTema):', window.proyectosPorTema);
+  window.modelos3D = getModelos3D();
 }
 if (window.i18next) {
   if (i18next.isInitialized) {
