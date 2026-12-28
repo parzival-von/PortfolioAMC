@@ -24,15 +24,16 @@
     margin: 0;
     padding: 0;
 }
-/* Apellido. Antes era un contorno azul de 1px sin relleno (contraste ~1,1:1 sobre el
-   busto gris): ahora, relleno blanco sin contorno (3,7:1 a 5,7:1; mínimo AA para texto
-   grande, 3:1). La clase conserva su nombre porque la usa el HTML. */
-.hero .text-outline {
-    font-size: 2.5em; /* Tamaño del apellido */
+/* Apellidos: "Martínez" en contorno azul y sin relleno, "Corona" en blanco sólido,
+   para que destaque "Asier Corona". */
+.hero .apellidos {
+    font-size: 2.5em; /* Tamaño de los apellidos */
     font-weight: 400; /* Regular */
     color: #ffffff;
-    margin: 0;
-    padding: 0;
+}
+.hero .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 0.022em var(--color-primary);
 }
 
 /* Portada: la sección mide 1000px fijos y empieza a 150px (110px en móvil) del

@@ -7,7 +7,8 @@
   "footer.copyright": "© 2026 Asier Martínez Corona. Todos los derechos reservados.",
   "hero": {
     "name": "Asier",
-    "surname": "Martínez Corona",
+    "surname": "Martínez",
+    "surname2": "Corona",
     "greeting": "Hola",
     "maker": "maker !",
     "portal": "portal !",
