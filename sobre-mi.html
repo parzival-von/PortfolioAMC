@@ -108,7 +108,7 @@ function renderEducation() {
   items.forEach((item, idx) => {
     container.innerHTML += `<div class="timeline-item" data-aos="fade-${idx % 2 === 0 ? 'right' : 'left'}">
       <h5>${item.degree}</h5>
-      <p class="text-muted">${item.school}</p>
+      <p class="text-muted">${item.school.replace(/\([^()]*\)$/, '<span class="periodo">$&</span>')}</p>
     </div>`;
   });
 }
