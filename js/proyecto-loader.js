@@ -1,38 +1,33 @@
-/* Página de proyectos (ar.html): pinta la vitrina 3D, el menú de categorías y los proyectos
-   a partir de js/proyectos.js, con los textos del idioma activo.
+/* Página de proyectos (ar.html): un proyecto cada vez, con los datos de js/proyectos.js.
 
-   - Todos los proyectos están en la página, uno debajo de otro: solo hay un scroll.
-   - ar.html?tema=web (los botones del busto de la portada) baja hasta esa categoría y
-     ar.html#ajedrez-dune hasta ese proyecto, para poder enlazarlo directamente.
-   - En la vitrina hay un solo <model-viewer>, que cambia de modelo. No tiene zoom con la
-     rueda, para que no se quede con el scroll de la página; en táctil, el gesto vertical
-     también baja la página.
-   - Al cambiar de idioma se vuelve a pintar todo y se conservan el modelo y las imágenes
-     elegidas. */
+   - Arriba, las categorías; a la izquierda, los proyectos de la categoría; en el centro, la
+     ficha; a la derecha, el objeto: modelo 3D, fotos o vídeo.
+   - ar.html?tema=web (los botones del busto de la portada) abre esa categoría y
+     ar.html#ajedrez-dune ese proyecto. La dirección cambia al navegar, para poder copiarla.
+   - El modelo 3D no tiene zoom con la rueda, para no quedarse con el scroll de la página; en
+     táctil, el gesto vertical también la baja.
+   - Al cambiar de idioma se vuelve a pintar el mismo proyecto. */
 (function () {
   'use strict';
 
-  var TEMAS = [
-    { id: 'interactivos', texto: 'ar.interactive' },
-    { id: 'web', texto: 'ar.web' },
-    { id: 'fabricacion', texto: 'ar.fabrication' },
-    { id: 'fotografia', texto: 'ar.photography' }
-  ];
-  var ICONOS = {
+  var escena = document.getElementById('escena');
+  var selector = document.getElementById('selector');
+  var ficha = document.getElementById('ficha');
+  var objeto = document.getElementById('objeto');
+  var tira = document.getElementById('medios');
+  var categorias = document.getElementById('categorias');
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var estrecho = window.matchMedia('(max-width: 1099px)');
+
+  var tema = 'interactivos';
+  var posicion = 0; // proyecto dentro de la categoría
+  var medio = 0;    // foto, vídeo o modelo dentro del proyecto
+
+  var FLECHAS = {
     cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
     anterior: '<path d="M15 5l-7 7 7 7"/>',
     siguiente: '<path d="M9 5l7 7-7 7"/>'
   };
-
-  var vitrina = document.getElementById('modelos-3d');
-  var menu = document.getElementById('menu-categorias');
-  var contenedor = document.getElementById('lista-categorias');
-  var visor3D = vitrina.querySelector('model-viewer');
-  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var estrecho = window.matchMedia('(max-width: 768px)');
-
-  var modeloActual = 0;
-  var medioActual = {}; // id de proyecto → posición del medio elegido
 
   function t(clave) {
     return i18next.t(clave);
@@ -50,41 +45,28 @@
     return nodo;
   }
 
-  /* ---------- Vitrina 3D ---------- */
-  function mostrarModelo(i) {
-    var m = window.modelos3D[i];
-    modeloActual = i;
-    if (visor3D.getAttribute('src') !== m.src) {
-      // En pantallas estrechas, la distancia automática: el modelo cabe entero a lo ancho
-      visor3D.setAttribute('camera-orbit', estrecho.matches ? m.camara.replace(/\S+$/, 'auto') : m.camara);
-      visor3D.setAttribute('src', m.src);
-      if (visor3D.jumpCameraToGoal) {
-        visor3D.resetTurntableRotation(0);
-        visor3D.jumpCameraToGoal();
-      }
-    }
-    visor3D.setAttribute('alt', m.nombre + '. ' + m.descripcion);
-    vitrina.querySelector('.vitrina-ficha h2').textContent = m.nombre;
-    vitrina.querySelector('.vitrina-ficha p').textContent = m.descripcion;
-    vitrina.querySelector('.vitrina-ficha a').href = '#' + m.proyecto;
-    vitrina.querySelectorAll('.vitrina-lista button').forEach(function (b, j) {
-      b.setAttribute('aria-pressed', String(i === j));
+  function icono(programa) {
+    var i = window.ICONOS_PROGRAMAS[programa];
+    if (!i) return null;
+    var caja = document.createElement('template');
+    caja.innerHTML = '<svg viewBox="' + i.caja + '" aria-hidden="true">' + i.dibujo + '</svg>';
+    return caja.content.firstChild;
+  }
+
+  function mediosDe(p) {
+    var m = p.media || {};
+    var modelos = window.modelos3D.filter(function (x) { return x.proyecto === p.id; }).map(function (x) {
+      return { tipo: 'modelo', src: x.src, mini: x.miniatura, camara: x.camara, alt: x.nombre + '. ' + x.descripcion };
     });
-  }
-
-  function pintarVitrina() {
-    var lista = vitrina.querySelector('.vitrina-lista');
-    lista.replaceChildren.apply(lista, window.modelos3D.map(function (m, i) {
-      var boton = el('button', { type: 'button', 'aria-label': m.nombre, title: m.nombre },
-        el('img', { src: m.miniatura, alt: '', width: 320, height: 240 }));
-      boton.addEventListener('click', function () { mostrarModelo(i); });
-      return el('li', {}, boton);
-    }));
-    mostrarModelo(modeloActual);
-  }
-
-  function ajustarGiro() {
-    visor3D.toggleAttribute('auto-rotate', !reducido.matches);
+    var fotos = (m.imagenes || []).map(function (src, i) {
+      return { tipo: 'imagen', src: src, mini: src, alt: p.titulo + ' · ' + t('ar.image') + ' ' + (i + 1) };
+    });
+    var videos = [];
+    var alt = p.titulo + ' · ' + t('ar.video');
+    if (m.vimeo) videos.push({ tipo: 'vimeo', src: m.vimeo, mini: fotos[0] && fotos[0].src, alt: alt });
+    if (m.video) videos.push({ tipo: 'video', src: m.video, mini: m.poster || (fotos[0] && fotos[0].src), alt: alt });
+    if (p.instagramFeed) return [{ tipo: 'instagram' }];
+    return modelos.concat(m.vimeo ? videos.concat(fotos) : fotos.concat(videos));
   }
 
   /* ---------- Imagen ampliada ---------- */
@@ -95,7 +77,7 @@
 
   function botonVisor(nombre, accion) {
     var b = el('button', { type: 'button', class: 'visor-' + nombre });
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONOS[nombre] + '</svg>';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + FLECHAS[nombre] + '</svg>';
     b.addEventListener('click', accion);
     return b;
   }
@@ -132,151 +114,134 @@
     visor.showModal();
   }
 
-  /* ---------- Proyectos ---------- */
-  function mediosDe(p) {
-    var m = p.media || {};
-    var fotos = (m.imagenes || []).map(function (src, i) {
-      return { tipo: 'imagen', src: src, mini: src, alt: p.titulo + ' · ' + t('ar.image') + ' ' + (i + 1) };
-    });
-    var videos = [];
-    if (m.vimeo) videos.push({ tipo: 'vimeo', src: m.vimeo, mini: fotos[0] && fotos[0].src });
-    if (m.video) videos.push({ tipo: 'video', src: m.video, mini: m.poster || (fotos[0] && fotos[0].src) });
-    return m.vimeo ? videos.concat(fotos) : fotos.concat(videos);
+  /* ---------- Objeto: modelo, foto o vídeo ---------- */
+  function crearModelo(m) {
+    var v = el('model-viewer', {
+      src: m.src, alt: m.alt,
+      // En pantallas estrechas, distancia automática: el modelo cabe entero a lo ancho
+      'camera-orbit': estrecho.matches ? m.camara.replace(/\S+$/, 'auto') : m.camara,
+      'camera-controls': '', 'disable-zoom': '', 'disable-pan': '', 'touch-action': 'pan-y',
+      'interaction-prompt': 'none', 'auto-rotate': reducido.matches ? null : '',
+      'auto-rotate-delay': 1000, 'rotation-per-second': '14deg',
+      'shadow-intensity': 1, 'shadow-softness': 0.8, exposure: 1.05, 'tone-mapping': 'aces',
+      ar: '', 'ar-modes': 'webxr scene-viewer quick-look'
+    }, el('button', { slot: 'ar-button', type: 'button', class: 'Hotspot boton-ar' }, t('ar.viewAr')));
+    return [v, el('p', { class: 'pista' }, t('ar.dragHint'))];
   }
 
-  function pintarMedio(escenario, p, medios, i) {
-    var medio = medios[i];
-    var nodo;
-    if (medio.tipo === 'vimeo') {
-      nodo = el('iframe', {
-        src: 'https://player.vimeo.com/video/' + medio.src + '?dnt=1&title=0&byline=0&portrait=0',
-        title: p.titulo + ' · Vimeo', loading: 'lazy', allow: 'fullscreen; picture-in-picture',
-        referrerpolicy: 'strict-origin-when-cross-origin'
-      });
-    } else if (medio.tipo === 'video') {
-      nodo = el('video', { src: medio.src, poster: medio.mini, controls: '', playsinline: '', preload: 'none', 'aria-label': p.titulo + ' · ' + t('ar.video') });
+  function mostrarMedio(medios, i) {
+    medio = i;
+    var m = medios[i];
+    var nodos;
+    if (m.tipo === 'modelo') {
+      nodos = crearModelo(m);
+    } else if (m.tipo === 'vimeo') {
+      nodos = [el('iframe', {
+        src: 'https://player.vimeo.com/video/' + m.src + '?dnt=1&title=0&byline=0&portrait=0',
+        title: m.alt, allow: 'fullscreen; picture-in-picture', referrerpolicy: 'strict-origin-when-cross-origin'
+      })];
+    } else if (m.tipo === 'video') {
+      nodos = [el('video', { src: m.src, poster: m.mini, controls: '', playsinline: '', preload: 'none', 'aria-label': m.alt })];
+    } else if (m.tipo === 'instagram') {
+      nodos = [el('iframe', { class: 'instagram', src: 'https://www.instagram.com/ottermarc/embed', title: 'Instagram · @ottermarc', scrolling: 'no' })];
     } else {
-      var img = el('img', { alt: medio.alt, loading: 'lazy', decoding: 'async' });
-      img.addEventListener('load', function () {
-        var proporcion = img.naturalWidth / img.naturalHeight;
-        img.classList.toggle('llena', proporcion > 1.5 && proporcion < 1.9);
-      });
-      img.src = medio.src;
-      nodo = el('button', { type: 'button', 'aria-label': t('ar.enlarge') + ': ' + medio.alt }, img);
-      nodo.addEventListener('click', function () {
+      var boton = el('button', { type: 'button', class: 'ampliar', 'aria-label': t('ar.enlarge') + ': ' + m.alt },
+        el('img', { src: m.src, alt: m.alt }));
+      boton.addEventListener('click', function () {
         var fotos = medios.filter(function (x) { return x.tipo === 'imagen'; });
-        abrirVisor(fotos, fotos.indexOf(medio));
+        abrirVisor(fotos, fotos.indexOf(m));
       });
+      nodos = [boton];
     }
-    escenario.replaceChildren(nodo);
+    objeto.replaceChildren.apply(objeto, nodos);
+    tira.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-pressed', String(i === j)); });
   }
 
-  function pintarMedios(p) {
-    if (p.instagramFeed) {
-      return el('div', { class: 'escenario escenario-instagram' }, el('iframe', {
-        src: 'https://www.instagram.com/ottermarc/embed', title: 'Instagram · @ottermarc', loading: 'lazy', scrolling: 'no'
-      }));
-    }
-    var medios = mediosDe(p);
-    var escenario = el('div', { class: 'escenario' });
-    var tira = medios.length > 1 ? el('ul', { class: 'tira' }) : null;
-
-    function elegir(i) {
-      medioActual[p.id] = i;
-      pintarMedio(escenario, p, medios, i);
-      if (tira) tira.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-pressed', String(i === j)); });
-    }
-    if (tira) {
-      medios.forEach(function (m, i) {
-        var esVideo = m.tipo !== 'imagen';
-        var b = el('button', { type: 'button', class: esVideo ? 'es-video' : null, 'aria-label': esVideo ? p.titulo + ' · ' + t('ar.video') : m.alt },
-          m.mini && el('img', { src: m.mini, alt: '', loading: 'lazy', decoding: 'async' }));
-        b.addEventListener('click', function () { elegir(i); });
-        tira.append(el('li', {}, b));
-      });
-    }
-    elegir(medioActual[p.id] || 0);
-    return el('div', {}, [escenario, tira]);
+  /* ---------- Pintar ---------- */
+  function pintarSelector(proyectos) {
+    selector.replaceChildren.apply(selector, proyectos.map(function (p, i) {
+      var primero = mediosDe(p)[0];
+      var imagen = primero.mini
+        ? el('img', { src: primero.mini, alt: '', class: primero.tipo === 'modelo' ? 'es-modelo' : null })
+        : icono(p.programas[0]);
+      var b = el('button', { type: 'button', 'aria-current': i === posicion ? 'true' : null }, [imagen, p.titulo]);
+      b.addEventListener('click', function () { ir(tema, i); });
+      return el('li', {}, b);
+    }));
   }
 
-  function pintarProyecto(p) {
+  function pintarFicha(p) {
     var acciones = el('div', { class: 'acciones' });
-    if (p.enlace) acciones.append(el('a', { class: 'boton', href: p.enlace, target: '_blank', rel: 'noopener' }, p.enlaceTexto || t('ar.seeProject')));
-    var modelo = window.modelos3D.findIndex(function (m) { return m.proyecto === p.id; });
-    if (modelo > -1) {
-      var ver3D = el('a', { class: 'boton boton-linea', href: '#modelos-3d' }, t('ar.viewModel'));
-      ver3D.addEventListener('click', function () { mostrarModelo(modelo); });
-      acciones.append(ver3D);
+    if (p.enlace) {
+      acciones.append(el('a', { class: 'btn btn-primary', href: p.enlace, target: '_blank', rel: 'noopener' }, p.enlaceTexto || t('ar.seeProject')));
     }
     (p.enlacesSecundarios || []).forEach(function (l) {
       acciones.append(el('a', { class: 'enlace', href: l.url, target: '_blank', rel: 'noopener' }, l.texto));
     });
-    return el('article', { class: 'ficha-proyecto', id: p.id }, [
-      pintarMedios(p),
-      el('div', { class: 'ficha-texto' }, [
-        el('h3', {}, p.titulo),
-        el('p', {}, p.descripcion),
-        el('ul', { class: 'programas', 'aria-label': t('ar.programsTitle') }, p.programas.map(function (x) { return el('li', {}, x); })),
-        acciones
-      ])
-    ]);
-  }
-
-  function pintarCategorias() {
-    contenedor.replaceChildren.apply(contenedor, TEMAS.map(function (tema) {
-      return el('section', { class: 'categoria', id: tema.id, 'aria-labelledby': 'titulo-' + tema.id },
-        el('div', { class: 'contenido' }, [el('h2', { id: 'titulo-' + tema.id }, t(tema.texto))]
-          .concat((window.proyectosPorTema[tema.id] || []).map(pintarProyecto))));
-    }));
-  }
-
-  /* ---------- Menú: marca la categoría que se está viendo ---------- */
-  var pendiente = false;
-  function marcarCategoria() {
-    pendiente = false;
-    var linea = innerHeight * 0.45; // la categoría que ocupa la parte alta de la ventana
-    var actual = 'modelos-3d';
-    TEMAS.forEach(function (tema) {
-      var s = document.getElementById(tema.id);
-      if (s && s.getBoundingClientRect().top <= linea) actual = tema.id;
-    });
-    // Al final de la página manda la última, aunque sea corta
-    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) actual = TEMAS[TEMAS.length - 1].id;
-    menu.querySelectorAll('a').forEach(function (a) {
-      var activo = a.hash === '#' + actual;
-      if (activo === (a.getAttribute('aria-current') === 'true')) return;
-      a.toggleAttribute('aria-current', activo);
-      if (!activo) return;
-      a.setAttribute('aria-current', 'true');
-      // En móvil, el menú se desplaza en horizontal hasta la categoría activa
-      var fila = a.parentElement;
-      fila.scrollTo({ left: a.offsetLeft - (fila.clientWidth - a.offsetWidth) / 2, behavior: reducido.matches ? 'auto' : 'smooth' });
-    });
-  }
-  function programar() {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(marcarCategoria);
+    ficha.replaceChildren(
+      el('h2', {}, p.titulo),
+      el('p', {}, p.descripcion),
+      el('h3', {}, t('ar.programsTitle') + ':'),
+      el('ul', { class: 'programas' }, p.programas.map(function (x) { return el('li', {}, [icono(x), x]); })),
+      acciones
+    );
   }
 
   function pintar() {
-    menu.setAttribute('aria-label', t('ar.sections'));
-    pintarVitrina();
-    pintarCategorias();
-    programar();
+    var proyectos = window.proyectosPorTema[tema];
+    var p = proyectos[posicion];
+    var medios = mediosDe(p);
+    categorias.setAttribute('aria-label', t('ar.sections'));
+    categorias.querySelectorAll('.Hotspot').forEach(function (b) {
+      var activa = b.dataset.tema === tema;
+      b.classList.toggle('active', activa);
+      b.setAttribute('aria-pressed', String(activa));
+    });
+    pintarSelector(proyectos);
+    pintarFicha(p);
+    tira.replaceChildren.apply(tira, medios.length < 2 ? [] : medios.map(function (m, i) {
+      var clase = m.tipo === 'modelo' ? 'es-modelo' : m.tipo === 'imagen' ? null : 'es-video';
+      var b = el('button', { type: 'button', class: clase, 'aria-label': m.alt }, el('img', { src: m.mini, alt: '' }));
+      b.addEventListener('click', function () { mostrarMedio(medios, i); });
+      return el('li', {}, b);
+    }));
+    mostrarMedio(medios, medio);
   }
 
-  pintar();
-  ajustarGiro();
-  reducido.addEventListener('change', ajustarGiro);
-  addEventListener('scroll', programar, { passive: true });
-  addEventListener('resize', programar);
+  function ir(nuevoTema, nuevaPosicion) {
+    var conFoco = selector.contains(document.activeElement);
+    tema = nuevoTema;
+    posicion = nuevaPosicion;
+    medio = 0;
+    pintar();
+    history.replaceState(null, '', location.pathname + '#' + window.proyectosPorTema[tema][posicion].id);
+    // Al repintar el selector se pierde el foco del teclado: vuelve al proyecto elegido
+    if (conFoco) selector.querySelector('[aria-current]').focus();
+    escena.classList.remove('cambia');
+    void escena.offsetWidth; // reinicia la animación de entrada
+    escena.classList.add('cambia');
+  }
 
-  // Destino inicial: ?tema=… o #proyecto (el navegador no lo encuentra solo: se pinta después)
-  var tema = new URLSearchParams(location.search).get('tema');
-  var destino = document.getElementById(location.hash.slice(1)) ||
-    (TEMAS.some(function (x) { return x.id === tema; }) && document.getElementById(tema));
-  if (destino) destino.scrollIntoView({ behavior: 'instant' });
+  // Proyecto o categoría que pide la dirección
+  function leerDireccion() {
+    var pedido = new URLSearchParams(location.search).get('tema');
+    if (window.proyectosPorTema[pedido]) tema = pedido;
+    Object.keys(window.proyectosPorTema).forEach(function (k) {
+      window.proyectosPorTema[k].forEach(function (p, i) {
+        if (p.id === location.hash.slice(1)) { tema = k; posicion = i; }
+      });
+    });
+  }
+
+  categorias.addEventListener('click', function (e) {
+    var b = e.target.closest('.Hotspot');
+    if (b) ir(b.dataset.tema, 0);
+  });
+  addEventListener('hashchange', function () { medio = 0; leerDireccion(); pintar(); });
+
+  leerDireccion();
+  pintar();
+  escena.classList.add('cambia');
 
   // proyectos.js registra antes su listener, así que aquí los textos ya están actualizados
   i18next.on('languageChanged', pintar);

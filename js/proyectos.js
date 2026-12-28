@@ -2,6 +2,26 @@
 function getProyectosPorTema() {
   return {
     "interactivos": [
+      // El primero de cada lista es el que se ve al abrir la categoría
+      {
+        "id": "ajedrez-dune", // ancla: ar.html#ajedrez-dune
+        "titulo": i18next.t('projects.ajedrezDune.title'),
+        "descripcion": i18next.t('projects.ajedrezDune.desc'),
+        "programas": [
+          "Unity",
+          "C#",
+          "Maya"
+        ],
+        "enlace": "https://github.com/parzival-von/ProyectoAjedrez",
+        "enlaceTexto": i18next.t('ar.linkGithub'),
+        "media": {
+          "imagenes": [
+            "img/ajedrezDune/Escenario.webp",
+            "img/ajedrezDune/Ajedrez2.webp"
+          ],
+          "video": "https://asiercorona.es/video/AsierAjedrezRender_10001_1.mp4", "poster": "img/ajedrezDune/Ajedrez2.webp" // De momento desde IONOS (57 MB, fuera de git)
+        }
+      },
       {
         "id": "castellemotion", // ancla: ar.html#castellemotion
         "titulo": i18next.t('projects.castellEmotion.title'),
@@ -41,25 +61,6 @@ function getProyectosPorTema() {
             "img/orbiTails/orbitails3.png",
             "img/orbiTails/orbitails4.png"
           ]
-        }
-      },
-      {
-        "id": "ajedrez-dune", // ancla: ar.html#ajedrez-dune
-        "titulo": i18next.t('projects.ajedrezDune.title'),
-        "descripcion": i18next.t('projects.ajedrezDune.desc'),
-        "programas": [
-          "Unity",
-          "C#",
-          "Maya"
-        ],
-        "enlace": "https://github.com/parzival-von/ProyectoAjedrez",
-        "enlaceTexto": i18next.t('ar.linkGithub'),
-        "media": {
-          "imagenes": [
-            "img/ajedrezDune/Escenario.webp",
-            "img/ajedrezDune/Ajedrez2.webp"
-          ],
-          "video": "https://asiercorona.es/video/AsierAjedrezRender_10001_1.mp4", "poster": "img/ajedrezDune/Ajedrez2.webp" // De momento desde IONOS (57 MB, fuera de git)
         }
       }
     ],
@@ -174,10 +175,10 @@ function getProyectosPorTema() {
     ]
   };
 }
-// Vitrina 3D. Para añadir un modelo: el .glb en assets/models/, su miniatura en
+// Modelos 3D de los proyectos. Para añadir uno: el .glb en assets/models/, su miniatura en
 // img/modelos/, sus textos en locales/*/translation.json (models.*) y una entrada aquí.
 //   camara: ángulo horizontal, vertical y distancia iniciales (camera-orbit de model-viewer)
-//   proyecto: id del proyecto al que pertenece
+//   proyecto: id del proyecto en el que sale (delante de sus fotos y vídeos)
 function getModelos3D() {
   return [
     { "id": "ajedrez", "src": "assets/models/ajedrez-dune.glb", "camara": "40deg 62deg 85%", "proyecto": "ajedrez-dune" },

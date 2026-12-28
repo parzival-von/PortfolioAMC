@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="css/layout/layout.css" />
     <link rel="stylesheet" href="css/components/header.css" />
     <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/hotspots.css" />
     <link rel="stylesheet" href="css/components/proyectos-pagina.css" />
   </head>
 
@@ -42,54 +43,25 @@
     </header>
 
     <main class="pagina-proyectos">
-      <!-- Vitrina 3D. Los modelos se definen en getModelos3D() (js/proyectos.js) -->
-      <section id="modelos-3d" class="vitrina">
-        <div class="vitrina-escena">
-          <model-viewer
-            camera-controls
-            disable-zoom
-            disable-pan
-            touch-action="pan-y"
-            interaction-prompt="none"
-            auto-rotate-delay="1500"
-            rotation-per-second="14deg"
-            shadow-intensity="1"
-            shadow-softness="0.8"
-            exposure="1.05"
-            tone-mapping="aces"
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-          >
-            <button slot="ar-button" type="button" class="boton vitrina-ar" data-i18n="ar.viewAr">Ver en tu espacio</button>
-          </model-viewer>
-          <div class="vitrina-texto">
-            <div class="contenido">
-              <h1 data-i18n="ar.projectsTitle">Mis Proyectos</h1>
-              <div class="vitrina-pie">
-                <div class="vitrina-ficha" aria-live="polite">
-                  <h2></h2>
-                  <p></p>
-                  <a class="enlace" href="#interactivos" data-i18n="ar.goProject">Ver el proyecto</a>
-                </div>
-                <ul class="vitrina-lista"></ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div class="cabecera-proyectos">
+        <h1 data-i18n="ar.projectsTitle">Mis Proyectos</h1>
+        <nav id="categorias" class="categorias">
+          <button type="button" class="Hotspot" data-tema="interactivos" data-i18n="ar.interactive">Proyectos Interactivos</button>
+          <button type="button" class="Hotspot" data-tema="web" data-i18n="ar.web">Diseño Web</button>
+          <button type="button" class="Hotspot" data-tema="fabricacion" data-i18n="ar.fabrication">Fabricación Digital</button>
+          <button type="button" class="Hotspot" data-tema="fotografia" data-i18n="ar.photography">Fotografía</button>
+        </nav>
+      </div>
 
-      <nav id="menu-categorias" class="menu-categorias">
-        <div class="contenido">
-          <a href="#modelos-3d" data-i18n="ar.models">Modelos 3D</a>
-          <a href="#interactivos" data-i18n="ar.interactive">Proyectos Interactivos</a>
-          <a href="#web" data-i18n="ar.web">Diseño Web</a>
-          <a href="#fabricacion" data-i18n="ar.fabrication">Fabricación Digital</a>
-          <a href="#fotografia" data-i18n="ar.photography">Fotografía</a>
+      <!-- Un proyecto cada vez. Lo rellena js/proyecto-loader.js con los datos de js/proyectos.js -->
+      <div id="escena" class="escena">
+        <ul id="selector" class="selector"></ul>
+        <article id="ficha" class="ficha"></article>
+        <div class="zona-objeto">
+          <div id="objeto" class="objeto"></div>
+          <ul id="medios" class="medios"></ul>
         </div>
-      </nav>
-
-      <!-- Categorías y proyectos: los pinta js/proyecto-loader.js -->
-      <div id="lista-categorias"></div>
+      </div>
     </main>
 
     <div id="footer" class="footer-index"></div>
@@ -100,6 +72,7 @@
     <script src="https://unpkg.com/i18next-http-backend@2.2.0/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@7.1.0/i18nextBrowserLanguageDetector.min.js"></script>
     <script src="js/lang-switcher.js"></script>
+    <script src="js/iconos.js"></script>
     <script>
       particlesJS.load("particles-js", "particlesjs-config.json");
 
