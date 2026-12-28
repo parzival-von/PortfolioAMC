@@ -77,8 +77,8 @@
    derecha para no apagar el busto ni el hotspot "Fotografía" (abajo a la derecha). */
 @media (min-width: 769px) {
   .projects .hero::before {
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 75%);
-            mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 75%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 60%, transparent 85%);
+            mask-image: linear-gradient(to right, #000 0, #000 60%, transparent 85%);
   }
 }
 
