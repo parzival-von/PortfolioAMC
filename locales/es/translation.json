@@ -130,6 +130,10 @@
     "recursos": {
       "title": "Cristales y engranajes",
       "desc": "Materiales que se recogen en OrbiTails para construir la base."
+    },
+    "tapa": {
+      "title": "Tapa de barro",
+      "desc": "Pieza impresa en 3D con barro cerámico, con cuatro ventanas de bioplástico de algas."
     }
   },
   "projects": {

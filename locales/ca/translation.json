@@ -130,6 +130,10 @@
     "recursos": {
       "title": "Cristalls i engranatges",
       "desc": "Materials que es recullen a OrbiTails per construir la base."
+    },
+    "tapa": {
+      "title": "Tapa de fang",
+      "desc": "Peça impresa en 3D amb fang ceràmic, amb quatre finestres de bioplàstic d’algues."
     }
   },
   "projects": {

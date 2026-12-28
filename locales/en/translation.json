@@ -130,6 +130,10 @@
     "recursos": {
       "title": "Crystals and gears",
       "desc": "Materials you collect in OrbiTails to build your base."
+    },
+    "tapa": {
+      "title": "Clay lid",
+      "desc": "3D-printed ceramic clay piece with four algae bioplastic windows."
     }
   },
   "projects": {

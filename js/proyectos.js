@@ -184,7 +184,8 @@ function getModelos3D() {
     { "id": "ajedrez", "src": "assets/models/ajedrez-dune.glb", "camara": "40deg 62deg 85%", "proyecto": "ajedrez-dune" },
     { "id": "piezas", "src": "assets/models/ajedrez-piezas.glb", "camara": "20deg 72deg 80%", "proyecto": "ajedrez-dune" },
     { "id": "piggy", "src": "assets/models/orbitails-piggy.glb", "camara": "20deg 80deg 108%", "proyecto": "orbitails" },
-    { "id": "recursos", "src": "assets/models/orbitails-recursos.glb", "camara": "15deg 68deg 90%", "proyecto": "orbitails" }
+    { "id": "recursos", "src": "assets/models/orbitails-recursos.glb", "camara": "15deg 68deg 90%", "proyecto": "orbitails" },
+    { "id": "tapa", "src": "assets/models/mito-ia-tapa.glb", "camara": "-65deg 42deg 100%", "proyecto": "mito-ia" }
   ].map(function (m) {
     m.nombre = i18next.t('models.' + m.id + '.title');
     m.descripcion = i18next.t('models.' + m.id + '.desc');
